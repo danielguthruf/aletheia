@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+dist/
+*.fits
+*.xisf
+*.npy
+*.npz
+*.pt
+*.safetensors
+/data/
+/runs/

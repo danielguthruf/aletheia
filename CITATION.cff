@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If Aletheia helps your work, please cite it.
+title: "Aletheia: two neural nets that sharpen and denoise linear astrophotos"
+type: software
+authors:
+  - name: The Aletheia project
+version: 0.1.0
+repository-code: https://github.com/danielguthruf/aletheia
+license: Apache-2.0

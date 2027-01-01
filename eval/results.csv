@@ -1,0 +1,685 @@
+tool,sky,measure,answer,0,1,2,3,4
+sharpen,stars,distance,untouched,1,1,1,1,1
+sharpen,stars,light,untouched,0.948,0.9524,0.9548,0.9532,0.9545
+sharpen,stars,"light off, worst 5 %",untouched,0.2182,0.1845,0.1798,0.1669,0.1706
+sharpen,stars,star width,untouched,2.32,2.337,2.337,2.33,2.371
+sharpen,stars,invented,untouched,0,0,0,0,0
+sharpen,stars,noise,untouched,1,1,1,1,1
+sharpen,stars,faint stars found,untouched,0.8913,0.9003,0.9244,0.9238,0.9012
+sharpen,stars,distance,classic,0.8298,0.8351,0.8416,0.8621,0.839
+sharpen,stars,light,classic,1.012,1.009,1.011,1.013,1.011
+sharpen,stars,"light off, worst 5 %",classic,0.08135,0.072,0.07807,0.08963,0.08265
+sharpen,stars,star width,classic,1.329,1.329,1.328,1.333,1.338
+sharpen,stars,invented,classic,4,6,5,5,1
+sharpen,stars,noise,classic,0.7949,0.7966,0.7963,0.7955,0.7917
+sharpen,stars,faint stars found,classic,0.9615,0.9561,0.9748,0.9787,0.9757
+sharpen,stars,distance,perfect,0,0,0,0,0
+sharpen,stars,light,perfect,1,1,1,1,1
+sharpen,stars,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,stars,star width,perfect,1,1,1,1,1
+sharpen,stars,invented,perfect,0,0,0,0,0
+sharpen,stars,noise,perfect,0.9956,0.9959,0.9963,0.9966,0.9962
+sharpen,stars,faint stars found,perfect,1,1,1,1,1
+sharpen,stars,distance,0.1,0.1798,0.1758,0.1767,0.1761,0.1717
+sharpen,stars,light,0.1,0.9849,0.987,0.9838,0.9863,0.9859
+sharpen,stars,"light off, worst 5 %",0.1,0.03589,0.0385,0.03755,0.03541,0.0356
+sharpen,stars,star width,0.1,1.01,1.006,1.005,1.006,1.006
+sharpen,stars,invented,0.1,0,0,0,0,0
+sharpen,stars,noise,0.1,0.9967,0.9966,0.9972,0.9973,0.9969
+sharpen,stars,faint stars found,0.1,0.9967,0.9966,0.995,0.9982,0.9948
+sharpen,crowded,distance,untouched,1,1,1,1,1
+sharpen,crowded,light,untouched,0.8047,0.801,0.8027,0.7997,0.7993
+sharpen,crowded,"light off, worst 5 %",untouched,0.7178,0.6613,0.6642,0.6492,0.6719
+sharpen,crowded,star width,untouched,2.065,2.071,2.068,2.064,2.073
+sharpen,crowded,invented,untouched,0,0,0,0,0
+sharpen,crowded,distance,classic,0.576,0.5731,0.5783,0.5823,0.5792
+sharpen,crowded,light,classic,0.9998,0.9995,1.001,0.9991,0.9986
+sharpen,crowded,"light off, worst 5 %",classic,0.1982,0.1904,0.1965,0.1787,0.1908
+sharpen,crowded,star width,classic,1.333,1.331,1.328,1.332,1.334
+sharpen,crowded,invented,classic,3,1,2,2,0
+sharpen,crowded,distance,perfect,0,0,0,0,0
+sharpen,crowded,light,perfect,1,1,1,1,1
+sharpen,crowded,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,crowded,star width,perfect,1,1,1,1,1
+sharpen,crowded,invented,perfect,0,0,0,0,0
+sharpen,crowded,distance,0.1,0.238,0.238,0.2374,0.2393,0.2383
+sharpen,crowded,light,0.1,0.9782,0.9778,0.9785,0.9769,0.9788
+sharpen,crowded,"light off, worst 5 %",0.1,0.06321,0.06299,0.062,0.06313,0.05946
+sharpen,crowded,star width,0.1,1.002,1.002,0.9994,1.001,1.002
+sharpen,crowded,invented,0.1,0,0,0,0,0
+sharpen,small,distance,untouched,1,1,1,1,1
+sharpen,small,light,untouched,0.9747,0.9749,0.9746,0.9744,0.9744
+sharpen,small,"light off, worst 5 %",untouched,0.05004,0.04081,0.05652,0.0576,0.05242
+sharpen,small,star width,untouched,1.46,1.47,1.469,1.476,1.483
+sharpen,small,invented,untouched,0,0,0,0,0
+sharpen,small,distance,classic,1.693,1.702,1.719,1.764,1.72
+sharpen,small,light,classic,1.04,1.039,1.042,1.046,1.039
+sharpen,small,"light off, worst 5 %",classic,0.1092,0.1118,0.1183,0.1288,0.1089
+sharpen,small,star width,classic,0.9363,0.9339,0.9365,0.9346,0.933
+sharpen,small,invented,classic,0,0,0,0,0
+sharpen,small,distance,perfect,0,0,0,0,0
+sharpen,small,light,perfect,1,1,1,1,1
+sharpen,small,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,small,star width,perfect,1,1,1,1,1
+sharpen,small,invented,perfect,0,0,0,0,0
+sharpen,small,distance,0.1,0.2641,0.2574,0.2614,0.2594,0.2563
+sharpen,small,light,0.1,0.9738,0.9753,0.9772,0.9763,0.9722
+sharpen,small,"light off, worst 5 %",0.1,0.05161,0.0478,0.04595,0.04228,0.048
+sharpen,small,star width,0.1,0.99,0.9899,0.9915,0.9919,0.9883
+sharpen,small,invented,0.1,0,0,0,0,0
+sharpen,wide,distance,untouched,1,1,1,1,1
+sharpen,wide,light,untouched,0.7114,0.6977,0.7046,0.7109,0.7057
+sharpen,wide,"light off, worst 5 %",untouched,1.18,1.388,1.31,1.36,1.214
+sharpen,wide,star width,untouched,2.522,2.501,2.502,2.519,2.527
+sharpen,wide,invented,untouched,0,1,0,0,3
+sharpen,wide,distance,classic,0.6166,0.6192,0.6148,0.6238,0.6149
+sharpen,wide,light,classic,0.9998,0.9998,0.9992,1.008,1.003
+sharpen,wide,"light off, worst 5 %",classic,0.3374,0.3393,0.3516,0.341,0.283
+sharpen,wide,star width,classic,1.73,1.729,1.724,1.734,1.737
+sharpen,wide,invented,classic,2,0,1,3,1
+sharpen,wide,distance,perfect,0,0,0,0,0
+sharpen,wide,light,perfect,1,1,1,1,1
+sharpen,wide,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,wide,star width,perfect,1,1,1,1,1
+sharpen,wide,invented,perfect,0,0,0,0,0
+sharpen,wide,distance,0.1,0.1401,0.1392,0.1417,0.1377,0.1358
+sharpen,wide,light,0.1,0.9792,0.9798,0.9786,0.9803,0.9808
+sharpen,wide,"light off, worst 5 %",0.1,0.0631,0.06411,0.06082,0.06877,0.05995
+sharpen,wide,star width,0.1,1.006,1.003,1.001,1.004,1.005
+sharpen,wide,invented,0.1,0,1,0,0,0
+sharpen,linked noise,distance,untouched,1,1,1,1,1
+sharpen,linked noise,light,untouched,0.964,0.9605,0.9653,0.9637,0.9646
+sharpen,linked noise,"light off, worst 5 %",untouched,0.09378,0.1092,0.1047,0.1084,0.089
+sharpen,linked noise,star width,untouched,2.342,2.355,2.348,2.385,2.395
+sharpen,linked noise,invented,untouched,0,0,0,0,0
+sharpen,linked noise,noise,untouched,1,1,1,1,1
+sharpen,linked noise,distance,classic,0.7833,0.7905,0.7967,0.8146,0.7932
+sharpen,linked noise,light,classic,1.03,1.03,1.033,1.032,1.027
+sharpen,linked noise,"light off, worst 5 %",classic,0.08468,0.07138,0.08787,0.08667,0.08298
+sharpen,linked noise,star width,classic,1.305,1.314,1.318,1.326,1.326
+sharpen,linked noise,invented,classic,1107,1082,1077,1061,1060
+sharpen,linked noise,noise,classic,0.9203,0.9135,0.9193,0.9142,0.9099
+sharpen,linked noise,distance,perfect,0,0,0,0,0
+sharpen,linked noise,light,perfect,1,1,1,1,1
+sharpen,linked noise,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,linked noise,star width,perfect,1,1,1,1,1
+sharpen,linked noise,invented,perfect,0,0,0,0,0
+sharpen,linked noise,noise,perfect,0.9961,0.9959,0.9971,0.9965,0.9954
+sharpen,linked noise,distance,0.1,0.3158,0.3111,0.3198,0.316,0.308
+sharpen,linked noise,light,0.1,0.987,0.9881,0.9872,0.9893,0.9872
+sharpen,linked noise,"light off, worst 5 %",0.1,0.03855,0.0367,0.03815,0.03873,0.03759
+sharpen,linked noise,star width,0.1,1.001,1.001,0.9982,0.9998,0.9988
+sharpen,linked noise,invented,0.1,0,1,0,0,0
+sharpen,linked noise,noise,0.1,0.9996,0.9997,1,0.9993,1
+sharpen,burnt,distance,untouched,1,1,1,1,1
+sharpen,burnt,light,untouched,0.9538,0.9574,0.957,0.9573,0.9519
+sharpen,burnt,"light off, worst 5 %",untouched,0.3619,0.4998,0.4474,0.3459,0.2627
+sharpen,burnt,star width,untouched,2.305,2.327,2.332,2.351,2.355
+sharpen,burnt,invented,untouched,0,0,0,0,0
+sharpen,burnt,distance,classic,0.9153,0.9247,0.931,0.9419,0.9361
+sharpen,burnt,light,classic,1.008,1.006,1.004,1.006,1.007
+sharpen,burnt,"light off, worst 5 %",classic,0.2218,0.3207,0.2308,0.2093,0.1964
+sharpen,burnt,star width,classic,1.348,1.346,1.363,1.358,1.35
+sharpen,burnt,invented,classic,84,73,76,71,61
+sharpen,burnt,distance,perfect,0,0,0,0,0
+sharpen,burnt,light,perfect,1,1,1,1,1
+sharpen,burnt,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,burnt,star width,perfect,1,1,1,1,1
+sharpen,burnt,invented,perfect,0,0,0,0,0
+sharpen,burnt,distance,0.1,0.1722,0.182,0.1674,0.1787,0.1991
+sharpen,burnt,light,0.1,0.9919,0.9944,0.9962,0.9954,0.9923
+sharpen,burnt,"light off, worst 5 %",0.1,0.04183,0.04168,0.04751,0.03899,0.03926
+sharpen,burnt,star width,0.1,1.01,1.008,1.01,1.01,1.008
+sharpen,burnt,invented,0.1,0,0,0,0,0
+sharpen,pairs,distance,untouched,1,1,1,1,1
+sharpen,pairs,light,untouched,0.968,0.9671,0.9673,0.9663,0.9674
+sharpen,pairs,"light off, worst 5 %",untouched,0.1865,0.1806,0.1727,0.1785,0.1802
+sharpen,pairs,star width,untouched,2.36,2.313,2.319,2.303,2.333
+sharpen,pairs,invented,untouched,0,0,0,0,0
+sharpen,pairs,pairs under 1 width seen as two,untouched,0,0.07143,0.2,0.04545,0.03704
+sharpen,pairs,pairs of 1 to 2 widths,untouched,0.8767,0.9028,0.8732,0.9531,0.8983
+sharpen,pairs,distance,classic,0.9261,0.8735,0.9046,0.9459,0.8901
+sharpen,pairs,light,classic,1.008,1.008,1.009,1.008,1.008
+sharpen,pairs,"light off, worst 5 %",classic,0.04606,0.05016,0.04461,0.04398,0.04504
+sharpen,pairs,star width,classic,1.353,1.334,1.346,1.321,1.34
+sharpen,pairs,invented,classic,5,6,7,3,4
+sharpen,pairs,pairs under 1 width seen as two,classic,0,0.07143,0.06667,0,0
+sharpen,pairs,pairs of 1 to 2 widths,classic,0.9315,0.9306,0.8873,0.9844,0.9153
+sharpen,pairs,distance,perfect,0,0,0,0,0
+sharpen,pairs,light,perfect,1,1,1,1,1
+sharpen,pairs,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,pairs,star width,perfect,1,1,1,1,1
+sharpen,pairs,invented,perfect,0,0,0,0,0
+sharpen,pairs,pairs under 1 width seen as two,perfect,1,1,1,1,1
+sharpen,pairs,pairs of 1 to 2 widths,perfect,1,1,1,1,1
+sharpen,pairs,distance,0.1,0.09725,0.07781,0.08455,0.08728,0.08427
+sharpen,pairs,light,0.1,0.9894,0.986,0.9867,0.9882,0.9877
+sharpen,pairs,"light off, worst 5 %",0.1,0.03367,0.03777,0.04891,0.03188,0.03834
+sharpen,pairs,star width,0.1,1.017,1.018,1.017,1.016,1.018
+sharpen,pairs,invented,0.1,0,0,0,0,0
+sharpen,pairs,pairs under 1 width seen as two,0.1,0.4615,1,0.8,0.8182,0.8889
+sharpen,pairs,pairs of 1 to 2 widths,0.1,0.9726,1,1,1,1
+sharpen,corners,distance,untouched,1,1,1,1,1
+sharpen,corners,light,untouched,0.9695,0.9693,0.9693,0.9691,0.9693
+sharpen,corners,"light off, worst 5 %",untouched,0.03612,0.03689,0.03671,0.03618,0.03641
+sharpen,corners,star width,untouched,2.427,2.359,2.366,2.381,2.385
+sharpen,corners,invented,untouched,0,0,0,0,0
+sharpen,corners,long stars in the corners,untouched,1,1,1,1,1
+sharpen,corners,distance,classic,1.006,0.9656,0.9884,1.028,0.9685
+sharpen,corners,light,classic,1.007,1.007,1.006,1.008,1.007
+sharpen,corners,"light off, worst 5 %",classic,0.03669,0.04042,0.03452,0.0379,0.03589
+sharpen,corners,star width,classic,1.349,1.319,1.328,1.323,1.328
+sharpen,corners,invented,classic,5,8,5,3,1
+sharpen,corners,long stars in the corners,classic,1,1,1,1,1
+sharpen,corners,distance,perfect,0,0,0,0,0
+sharpen,corners,light,perfect,1,1,1,1,1
+sharpen,corners,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,corners,star width,perfect,1,1,1,1,1
+sharpen,corners,invented,perfect,0,0,0,0,0
+sharpen,corners,long stars in the corners,perfect,0,0,0,0,0
+sharpen,corners,distance,0.1,0.1047,0.1072,0.09873,0.106,0.1127
+sharpen,corners,light,0.1,0.993,0.9909,0.9906,0.9907,0.9914
+sharpen,corners,"light off, worst 5 %",0.1,0.02546,0.02713,0.0306,0.02704,0.02645
+sharpen,corners,star width,0.1,1.019,1.019,1.018,1.02,1.02
+sharpen,corners,invented,0.1,0,0,0,0,0
+sharpen,corners,long stars in the corners,0.1,0.03571,0.1333,0.03448,0.03704,0.03704
+sharpen,"corners, few stars",distance,untouched,1,1,1,1,1
+sharpen,"corners, few stars",light,untouched,0.9695,0.97,0.9699,0.969,0.9693
+sharpen,"corners, few stars","light off, worst 5 %",untouched,0.03519,0.03577,0.0371,0.03721,0.03285
+sharpen,"corners, few stars",star width,untouched,2.376,2.412,2.341,2.337,2.383
+sharpen,"corners, few stars",invented,untouched,0,0,0,0,0
+sharpen,"corners, few stars",long stars in the corners,untouched,1,1,1,1,1
+sharpen,"corners, few stars",distance,classic,1.859,1.857,1.921,2.06,1.762
+sharpen,"corners, few stars",light,classic,1.008,1.007,1.008,1.007,1.008
+sharpen,"corners, few stars","light off, worst 5 %",classic,0.03379,0.0372,0.04115,0.03741,0.03557
+sharpen,"corners, few stars",star width,classic,1.326,1.337,1.335,1.308,1.318
+sharpen,"corners, few stars",invented,classic,7,5,7,2,1
+sharpen,"corners, few stars",long stars in the corners,classic,1,1,1,1,1
+sharpen,"corners, few stars",distance,perfect,0,0,0,0,0
+sharpen,"corners, few stars",light,perfect,1,1,1,1,1
+sharpen,"corners, few stars","light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,"corners, few stars",star width,perfect,1,1,1,1,1
+sharpen,"corners, few stars",invented,perfect,0,0,0,0,0
+sharpen,"corners, few stars",long stars in the corners,perfect,0,0,0,0,0
+sharpen,"corners, few stars",distance,0.1,0.1428,0.1375,0.1444,0.1539,0.1404
+sharpen,"corners, few stars",light,0.1,0.9836,0.9827,0.9797,0.9789,0.9806
+sharpen,"corners, few stars","light off, worst 5 %",0.1,0.03856,0.04125,0.03586,0.03578,0.03606
+sharpen,"corners, few stars",star width,0.1,1.022,1.018,1.023,1.022,1.023
+sharpen,"corners, few stars",invented,0.1,0,0,0,0,0
+sharpen,"corners, few stars",long stars in the corners,0.1,0.875,0.7778,0.6,0.5455,1
+sharpen,empty,invented,untouched,0,0,0,0,0
+sharpen,empty,noise,untouched,1,1,1,1,1
+sharpen,empty,invented,classic,4,6,6,3,1
+sharpen,empty,noise,classic,0.7968,0.7957,0.795,0.7958,0.7958
+sharpen,empty,invented,perfect,0,0,0,0,0
+sharpen,empty,noise,perfect,1,1,1,1,1
+sharpen,empty,invented,0.1,0,0,0,0,0
+sharpen,empty,noise,0.1,1,1,0.9999,0.9999,1
+sharpen,nebula,distance,untouched,1,1,1,1,1
+sharpen,nebula,light,untouched,0.966,0.961,0.9591,0.9649,0.9655
+sharpen,nebula,"light off, worst 5 %",untouched,0.1144,0.1896,0.1573,0.179,0.1203
+sharpen,nebula,star width,untouched,2.335,2.332,2.342,2.273,2.415
+sharpen,nebula,invented,untouched,0,0,0,0,0
+sharpen,nebula,contrast,untouched,0.7011,0.8121,0.779,0.859,0.7819
+sharpen,nebula,false structure,untouched,0.492,0.2526,0.293,0.191,0.3382
+sharpen,nebula,distance,classic,1.314,1.071,1.347,1.208,1.033
+sharpen,nebula,light,classic,0.9629,0.9258,0.9568,0.9181,0.9267
+sharpen,nebula,"light off, worst 5 %",classic,0.156,0.3814,0.1854,0.3021,0.2099
+sharpen,nebula,star width,classic,1.388,1.502,1.401,1.489,1.542
+sharpen,nebula,invented,classic,8,0,2,0,0
+sharpen,nebula,contrast,classic,0.9632,1.019,1.014,1.017,0.9978
+sharpen,nebula,false structure,classic,1.246,0.5051,0.4872,0.2505,1.019
+sharpen,nebula,distance,perfect,0,0,0,0,0
+sharpen,nebula,light,perfect,1,1,1,1,1
+sharpen,nebula,"light off, worst 5 %",perfect,0,0,0,0,0
+sharpen,nebula,star width,perfect,1,1,1,1,1
+sharpen,nebula,invented,perfect,0,0,0,0,0
+sharpen,nebula,contrast,perfect,1,1,1,1,1
+sharpen,nebula,false structure,perfect,0,0,0,0,0
+sharpen,nebula,distance,0.1,0.2042,0.2169,0.2581,0.2253,0.2141
+sharpen,nebula,light,0.1,1.003,1.01,1.008,0.9986,1.019
+sharpen,nebula,"light off, worst 5 %",0.1,0.03054,0.08982,0.04873,0.0671,0.06096
+sharpen,nebula,star width,0.1,1.02,1.021,1.018,1.02,1.019
+sharpen,nebula,invented,0.1,0,0,0,0,0
+sharpen,nebula,contrast,0.1,0.8945,0.9574,0.9531,0.9895,0.9103
+sharpen,nebula,false structure,0.1,0.2237,0.1614,0.169,0.09361,0.2321
+sharpen,"nebula, no star",invented,untouched,0,0,0,0,0
+sharpen,"nebula, no star",brightest px,untouched,0.9761,0.9955,0.9526,0.9894,0.9905
+sharpen,"nebula, no star",invented,classic,0,0,0,0,0
+sharpen,"nebula, no star",brightest px,classic,0.9998,1.001,0.9909,1.002,1.002
+sharpen,"nebula, no star",invented,perfect,0,0,0,0,0
+sharpen,"nebula, no star",brightest px,perfect,1,1,1,1,1
+sharpen,"nebula, no star",invented,0.1,0,0,0,0,0
+sharpen,"nebula, no star",brightest px,0.1,0.9889,0.9994,0.9742,0.9958,1.008
+sharpen,colour,star colour off,untouched,0.007637,0.007554,0.007111,0.006858,0.007107
+sharpen,colour,faint stars' colour off,untouched,0.02469,0.02483,0.02598,0.02706,0.02428
+sharpen,colour,one side against the other,untouched,0.5051,0.4955,0.5036,0.4953,0.5205
+sharpen,colour,colours' noise alike,untouched,0.0005994,0.0001126,0.001078,-0.0002411,-0.001385
+sharpen,colour,star colour off,classic,0.008002,0.008259,0.009273,0.01009,0.006923
+sharpen,colour,faint stars' colour off,classic,0.01762,0.01533,0.006839,0.005452,0.00623
+sharpen,colour,one side against the other,classic,1.301,1.318,1.324,1.259,1.317
+sharpen,colour,colours' noise alike,classic,0.0001083,0.002673,0.001401,-0.002206,-4.596e-05
+sharpen,colour,star colour off,perfect,0,0,0,0,0
+sharpen,colour,faint stars' colour off,perfect,0,0,0,0,0
+sharpen,colour,one side against the other,perfect,0.008122,0.008235,0.02196,0.01055,0.007465
+sharpen,colour,colours' noise alike,perfect,0.0005915,0.000106,0.001072,-0.0002426,-0.001398
+sharpen,colour,star colour off,0.1,0.0102,0.01121,0.01044,0.01081,0.0116
+sharpen,colour,faint stars' colour off,0.1,0.01386,0.01845,0.01726,0.005266,0.01075
+sharpen,colour,one side against the other,0.1,0.002085,0.004506,0.007042,0.01003,0.004693
+sharpen,colour,colours' noise alike,0.1,0.0009933,0.0004629,0.001209,0.0004761,-0.001298
+sharpen,galaxy,coloured specks,untouched,0,1,1,0,2
+sharpen,galaxy,coloured specks,classic,0,2,0,0,1
+sharpen,galaxy,coloured specks,perfect,1,1,0,0,2
+sharpen,galaxy,coloured specks,0.1,1,1,0,0,1
+sharpen,burnt,burnt-out stars' light,untouched,0.5349,0.5343,0.5358,0.5375,0.5362
+sharpen,burnt,burnt-out stars' light,classic,0.5378,0.5372,0.5388,0.5405,0.539
+sharpen,burnt,burnt-out stars' light,perfect,1,1,1,1,1
+sharpen,burnt,burnt-out stars' light,0.1,1.117,1.135,1.122,1.104,1.071
+calm,stars,distance,untouched,1,1,1,1,1
+calm,stars,"distance, broad",untouched,1,1,1,1,1
+calm,stars,light,untouched,0.9997,1.001,0.9989,1,1.001
+calm,stars,"light off, worst 5 %",untouched,0.03276,0.02243,0.02307,0.03135,0.0286
+calm,stars,"light, S/N 4 to 5",untouched,1.011,1.043,1.004,1.039,1.007
+calm,stars,"light, S/N 5 to 10",untouched,1.002,0.9857,0.9897,0.9996,0.9724
+calm,stars,invented,untouched,389,398,403,393,351
+calm,stars,distance,classic,0.2794,0.2827,0.2718,0.2749,0.282
+calm,stars,"distance, broad",classic,1.482,1.539,1.447,1.451,1.545
+calm,stars,light,classic,0.9986,0.9986,0.9987,0.9983,0.9987
+calm,stars,"light off, worst 5 %",classic,0.03538,0.03355,0.03754,0.04293,0.03502
+calm,stars,"light, S/N 4 to 5",classic,0.3273,0.308,0.2938,0.3503,0.3458
+calm,stars,"light, S/N 5 to 10",classic,0.5602,0.5614,0.5611,0.558,0.5306
+calm,stars,invented,classic,0,0,1,0,0
+calm,stars,distance,perfect,0,0,0,0,0
+calm,stars,"distance, broad",perfect,0,0,0,0,0
+calm,stars,light,perfect,1,1,1,1,1
+calm,stars,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,stars,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,stars,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,stars,invented,perfect,0,0,0,0,0
+calm,stars,distance,0.1,0.09584,0.09505,0.09409,0.09438,0.0969
+calm,stars,"distance, broad",0.1,0.5239,0.5221,0.5124,0.5092,0.5247
+calm,stars,light,0.1,1,1.001,0.9995,1,1
+calm,stars,"light off, worst 5 %",0.1,0.02581,0.01966,0.02029,0.03057,0.02561
+calm,stars,"light, S/N 4 to 5",0.1,0.6602,0.7082,0.6504,0.7115,0.6673
+calm,stars,"light, S/N 5 to 10",0.1,0.985,0.9692,0.9752,0.988,0.9531
+calm,stars,invented,0.1,0,0,0,0,0
+calm,crowded,distance,untouched,1,1,1,1,1
+calm,crowded,"distance, broad",untouched,1,1,1,1,1
+calm,crowded,light,untouched,0.9995,1,1,1,1
+calm,crowded,"light off, worst 5 %",untouched,0.01813,0.02211,0.01659,0.01736,0.0139
+calm,crowded,distance,classic,0.7424,0.75,0.7408,0.7495,0.7465
+calm,crowded,"distance, broad",classic,1.942,2.066,2.001,1.959,1.971
+calm,crowded,light,classic,0.9973,0.9976,0.9982,0.9978,0.9984
+calm,crowded,"light off, worst 5 %",classic,0.01675,0.02581,0.01672,0.02478,0.01663
+calm,crowded,distance,perfect,0,0,0,0,0
+calm,crowded,"distance, broad",perfect,0,0,0,0,0
+calm,crowded,light,perfect,1,1,1,1,1
+calm,crowded,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,crowded,distance,0.1,0.3157,0.3158,0.3187,0.3165,0.316
+calm,crowded,"distance, broad",0.1,0.9662,0.9656,0.9598,0.9592,0.9676
+calm,crowded,light,0.1,0.9992,0.9996,0.9998,0.9997,1
+calm,crowded,"light off, worst 5 %",0.1,0.01254,0.01829,0.0145,0.01325,0.0109
+calm,small,distance,untouched,1,1,1,1,1
+calm,small,"distance, broad",untouched,1,1,1,1,1
+calm,small,light,untouched,1.001,0.9999,0.9986,0.9999,1.001
+calm,small,"light off, worst 5 %",untouched,0.02933,0.02223,0.02439,0.03218,0.03104
+calm,small,"light, S/N 4 to 5",untouched,0.9854,1.022,0.9657,1.023,1.001
+calm,small,"light, S/N 5 to 10",untouched,0.9987,0.9972,0.9889,0.9981,0.9932
+calm,small,invented,untouched,889,953,978,962,950
+calm,small,distance,classic,0.267,0.2685,0.2629,0.2636,0.2698
+calm,small,"distance, broad",classic,1.386,1.456,1.39,1.371,1.456
+calm,small,light,classic,0.9933,0.9907,0.9897,0.9922,0.9922
+calm,small,"light off, worst 5 %",classic,0.04108,0.03166,0.04186,0.04549,0.04256
+calm,small,"light, S/N 4 to 5",classic,0.3328,0.2978,0.2986,0.3695,0.386
+calm,small,"light, S/N 5 to 10",classic,0.6217,0.6138,0.6114,0.6176,0.601
+calm,small,invented,classic,14,25,19,22,15
+calm,small,distance,perfect,0,0,0,0,0
+calm,small,"distance, broad",perfect,0,0,0,0,0
+calm,small,light,perfect,1,1,1,1,1
+calm,small,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,small,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,small,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,small,invented,perfect,0,0,0,0,0
+calm,small,distance,0.1,0.1073,0.1071,0.1078,0.1053,0.1082
+calm,small,"distance, broad",0.1,0.3399,0.3454,0.3479,0.3289,0.3491
+calm,small,light,0.1,1.002,1.001,1,1.001,1.002
+calm,small,"light off, worst 5 %",0.1,0.03106,0.0229,0.02212,0.03059,0.0257
+calm,small,"light, S/N 4 to 5",0.1,0.4797,0.4885,0.4355,0.5476,0.5686
+calm,small,"light, S/N 5 to 10",0.1,0.974,0.9668,0.9709,0.9816,0.9624
+calm,small,invented,0.1,0,0,2,1,1
+calm,wide,distance,untouched,1,1,1,1,1
+calm,wide,"distance, broad",untouched,1,1,1,1,1
+calm,wide,light,untouched,0.9988,1.002,0.9984,1,1
+calm,wide,"light off, worst 5 %",untouched,0.02839,0.03602,0.04436,0.02153,0.03117
+calm,wide,"light, S/N 4 to 5",untouched,1.022,0.9982,1.002,1.08,0.9295
+calm,wide,"light, S/N 5 to 10",untouched,1.017,1.007,0.9809,0.9504,1.041
+calm,wide,invented,untouched,50,57,44,50,47
+calm,wide,distance,classic,0.2024,0.1977,0.2033,0.1991,0.1892
+calm,wide,"distance, broad",classic,1.186,1.209,1.235,1.198,1.094
+calm,wide,light,classic,0.987,0.9898,0.9878,0.9866,0.9853
+calm,wide,"light off, worst 5 %",classic,0.03642,0.05781,0.05085,0.02907,0.0532
+calm,wide,"light, S/N 4 to 5",classic,0.3222,0.3016,0.25,0.3448,0.2636
+calm,wide,"light, S/N 5 to 10",classic,0.5261,0.5489,0.5256,0.4695,0.5619
+calm,wide,invented,classic,0,0,0,0,0
+calm,wide,distance,perfect,0,0,0,0,0
+calm,wide,"distance, broad",perfect,0,0,0,0,0
+calm,wide,light,perfect,1,1,1,1,1
+calm,wide,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,wide,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,wide,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,wide,invented,perfect,0,0,0,0,0
+calm,wide,distance,0.1,0.05531,0.05363,0.05486,0.05418,0.05245
+calm,wide,"distance, broad",0.1,0.5732,0.5645,0.5581,0.5349,0.5518
+calm,wide,light,0.1,0.9977,0.9999,0.9978,1,1.001
+calm,wide,"light off, worst 5 %",0.1,0.01905,0.03182,0.03167,0.02275,0.02301
+calm,wide,"light, S/N 4 to 5",0.1,0.5701,0.5607,0.5046,0.6442,0.469
+calm,wide,"light, S/N 5 to 10",0.1,0.8735,0.8933,0.8898,0.7963,0.9317
+calm,wide,invented,0.1,0,0,0,0,0
+calm,linked noise,distance,untouched,1,1,1,1,1
+calm,linked noise,"distance, broad",untouched,1,1,1,1,1
+calm,linked noise,light,untouched,0.9992,1.001,0.9998,1.001,1.001
+calm,linked noise,"light off, worst 5 %",untouched,0.02478,0.01936,0.02527,0.03241,0.02324
+calm,linked noise,"light, S/N 4 to 5",untouched,1,1.034,0.9921,1.044,0.9984
+calm,linked noise,"light, S/N 5 to 10",untouched,1.001,0.9867,0.9904,0.9991,0.9729
+calm,linked noise,invented,untouched,328,344,314,319,289
+calm,linked noise,distance,classic,0.4191,0.4184,0.4124,0.4152,0.4253
+calm,linked noise,"distance, broad",classic,1.202,1.246,1.185,1.192,1.225
+calm,linked noise,light,classic,0.9933,0.9953,0.9928,0.9945,0.9967
+calm,linked noise,"light off, worst 5 %",classic,0.02672,0.02433,0.02467,0.03686,0.02287
+calm,linked noise,"light, S/N 4 to 5",classic,0.3896,0.426,0.3832,0.4042,0.4291
+calm,linked noise,"light, S/N 5 to 10",classic,0.6861,0.6725,0.6689,0.6919,0.6535
+calm,linked noise,invented,classic,0,0,0,0,0
+calm,linked noise,distance,perfect,0,0,0,0,0
+calm,linked noise,"distance, broad",perfect,0,0,0,0,0
+calm,linked noise,light,perfect,1,1,1,1,1
+calm,linked noise,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,linked noise,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,linked noise,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,linked noise,invented,perfect,0,0,0,0,0
+calm,linked noise,distance,0.1,0.1967,0.1917,0.1918,0.1936,0.1959
+calm,linked noise,"distance, broad",0.1,0.4345,0.431,0.4233,0.4192,0.4325
+calm,linked noise,light,0.1,0.9989,1,0.9983,0.9996,1
+calm,linked noise,"light off, worst 5 %",0.1,0.01974,0.01952,0.02359,0.02807,0.02492
+calm,linked noise,"light, S/N 4 to 5",0.1,0.7974,0.8614,0.8062,0.8612,0.8347
+calm,linked noise,"light, S/N 5 to 10",0.1,1.002,0.9935,0.9942,1.002,0.9744
+calm,linked noise,invented,0.1,1,2,1,1,2
+calm,uneven,distance,untouched,1,1,1,1,1
+calm,uneven,"distance, broad",untouched,1,1,1,1,1
+calm,uneven,light,untouched,0.9992,1,0.9987,1,1
+calm,uneven,"light off, worst 5 %",untouched,0.03096,0.01931,0.0267,0.02912,0.03352
+calm,uneven,"light, S/N 4 to 5",untouched,1.013,0.9808,0.9498,1.039,0.9342
+calm,uneven,"light, S/N 5 to 10",untouched,0.996,0.9912,1.006,0.9991,1.005
+calm,uneven,invented,untouched,403,416,415,404,364
+calm,uneven,distance,classic,0.258,0.2609,0.25,0.2531,0.2584
+calm,uneven,"distance, broad",classic,1.413,1.474,1.378,1.393,1.468
+calm,uneven,light,classic,0.9968,0.998,0.9975,1.002,0.9982
+calm,uneven,"light off, worst 5 %",classic,0.02898,0.02785,0.03739,0.03871,0.038
+calm,uneven,"light, S/N 4 to 5",classic,0.3319,0.3074,0.3049,0.3398,0.2992
+calm,uneven,"light, S/N 5 to 10",classic,0.5845,0.5953,0.5942,0.5902,0.5921
+calm,uneven,invented,classic,0,0,1,0,0
+calm,uneven,distance,perfect,0,0,0,0,0
+calm,uneven,"distance, broad",perfect,0,0,0,0,0
+calm,uneven,light,perfect,1,1,1,1,1
+calm,uneven,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,uneven,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,uneven,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,uneven,invented,perfect,0,0,0,0,0
+calm,uneven,distance,0.1,0.09553,0.09682,0.09553,0.09517,0.09717
+calm,uneven,"distance, broad",0.1,0.5103,0.5171,0.5026,0.4889,0.5122
+calm,uneven,light,0.1,0.9997,1.001,0.999,0.9999,0.9996
+calm,uneven,"light off, worst 5 %",0.1,0.02357,0.02015,0.02364,0.0226,0.02793
+calm,uneven,"light, S/N 4 to 5",0.1,0.6563,0.6217,0.5967,0.6987,0.6041
+calm,uneven,"light, S/N 5 to 10",0.1,0.9914,0.9899,1.001,0.9885,1.009
+calm,uneven,invented,0.1,0,0,0,0,0
+calm,empty,distance,untouched,1,1,1,1,1
+calm,empty,"distance, broad",untouched,1,1,1,1,1
+calm,empty,invented,untouched,523,524,508,501,456
+calm,empty,distance,classic,0.1589,0.161,0.1586,0.1562,0.1551
+calm,empty,"distance, broad",classic,0.4724,0.4965,0.474,0.4875,0.4843
+calm,empty,invented,classic,0,0,1,0,0
+calm,empty,distance,perfect,0,0,0,0,0
+calm,empty,"distance, broad",perfect,0,0,0,0,0
+calm,empty,invented,perfect,0,0,0,0,0
+calm,empty,distance,0.1,0.005995,0.006386,0.00668,0.006044,0.00678
+calm,empty,"distance, broad",0.1,0.06868,0.09868,0.1022,0.06811,0.1139
+calm,empty,invented,0.1,0,0,0,0,0
+calm,nebula,distance,untouched,1,1,1,1,1
+calm,nebula,"distance, broad",untouched,1,1,1,1,1
+calm,nebula,light,untouched,0.9995,0.9954,1,1.005,1.001
+calm,nebula,"light off, worst 5 %",untouched,0.03196,0.03417,0.03654,0.04113,0.0268
+calm,nebula,"light, S/N 4 to 5",untouched,0.974,1.024,0.9702,0.9905,0.9871
+calm,nebula,"light, S/N 5 to 10",untouched,1.004,0.9998,1.01,0.9815,1.019
+calm,nebula,invented,untouched,467,387,230,377,415
+calm,nebula,contrast,untouched,1.007,1.001,0.9995,1.002,1.001
+calm,nebula,false structure,untouched,2.311,0.5049,0.322,0.3126,2.615
+calm,nebula,distance,classic,0.2264,0.2881,0.3399,0.27,0.2089
+calm,nebula,"distance, broad",classic,1.58,1.828,1.722,1.902,1.562
+calm,nebula,light,classic,0.9989,0.9959,0.9967,1.009,1.002
+calm,nebula,"light off, worst 5 %",classic,0.05266,0.03821,0.0359,0.0395,0.03209
+calm,nebula,"light, S/N 4 to 5",classic,0.3669,0.5745,0.5911,0.4376,0.3702
+calm,nebula,"light, S/N 5 to 10",classic,0.6072,0.6594,0.6558,0.6351,0.6383
+calm,nebula,invented,classic,0,6,8,1,1
+calm,nebula,contrast,classic,0.5387,0.8054,0.8338,0.9123,0.5834
+calm,nebula,false structure,classic,0.7513,0.3391,0.2753,0.1837,0.73
+calm,nebula,distance,perfect,0,0,0,0,0
+calm,nebula,"distance, broad",perfect,0,0,0,0,0
+calm,nebula,light,perfect,1,1,1,1,1
+calm,nebula,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,nebula,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,nebula,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,nebula,invented,perfect,0,0,0,0,0
+calm,nebula,contrast,perfect,1,1,1,1,1
+calm,nebula,false structure,perfect,0,0,0,0,0
+calm,nebula,distance,0.1,0.09696,0.1598,0.1946,0.1424,0.08414
+calm,nebula,"distance, broad",0.1,0.9407,1.019,1.023,0.9941,0.9176
+calm,nebula,light,0.1,0.9979,0.9994,0.9963,1.001,1
+calm,nebula,"light off, worst 5 %",0.1,0.02773,0.02684,0.02734,0.03378,0.01921
+calm,nebula,"light, S/N 4 to 5",0.1,0.5865,0.7103,0.7386,0.5604,0.6165
+calm,nebula,"light, S/N 5 to 10",0.1,0.9809,0.9114,0.8626,0.8942,1.028
+calm,nebula,invented,0.1,0,0,0,0,1
+calm,nebula,contrast,0.1,0.7676,0.9341,0.9521,0.984,0.8642
+calm,nebula,false structure,0.1,0.5442,0.2627,0.2053,0.1405,0.4957
+calm,colour,distance,untouched,1,1,1,1,1
+calm,colour,"distance, broad",untouched,1,1,1,1,1
+calm,colour,star colour off,untouched,0.01297,0.02283,0.02123,0.01289,0.01213
+calm,colour,sky colour,untouched,1,1,1,1,1
+calm,colour,"colour kept, S/N 4 to 10",untouched,0.9086,0.9868,1.238,0.9696,0.8026
+calm,colour,"colour kept, S/N 10 to 20",untouched,0.969,1.008,0.9141,1.017,0.9741
+calm,colour,distance,classic,0.22,0.3071,0.3218,0.2762,0.2155
+calm,colour,"distance, broad",classic,1.529,1.835,1.717,1.914,1.568
+calm,colour,star colour off,classic,0.0169,0.02558,0.02173,0.01594,0.01443
+calm,colour,sky colour,classic,0.8276,1.257,0.9113,1.124,0.7263
+calm,colour,"colour kept, S/N 4 to 10",classic,2.047,1.363,1.25,1.033,1.624
+calm,colour,"colour kept, S/N 10 to 20",classic,1.369,1.24,1.232,1.269,1.475
+calm,colour,distance,perfect,0,0,0,0,0
+calm,colour,"distance, broad",perfect,0,0,0,0,0
+calm,colour,star colour off,perfect,0,0,0,0,0
+calm,colour,sky colour,perfect,0,0,0,0,0
+calm,colour,"colour kept, S/N 4 to 10",perfect,1,1,1,1,1
+calm,colour,"colour kept, S/N 10 to 20",perfect,1,1,1,1,1
+calm,colour,distance,0.1,0.08678,0.1723,0.1635,0.1446,0.08049
+calm,colour,"distance, broad",0.1,0.9178,1.032,0.9813,1.015,0.9111
+calm,colour,star colour off,0.1,0.01408,0.02358,0.01856,0.01248,0.01028
+calm,colour,sky colour,0.1,0.7356,0.9657,0.8323,0.9254,0.6303
+calm,colour,"colour kept, S/N 4 to 10",0.1,0.9277,1.152,0.8797,0.9571,0.7343
+calm,colour,"colour kept, S/N 10 to 20",0.1,0.9604,1.006,0.849,0.9406,0.9684
+calm,dark clouds,distance,untouched,1,1,1,1,1
+calm,dark clouds,"distance, broad",untouched,1,1,1,1,1
+calm,dark clouds,distance,classic,0.265,0.2591,0.2557,0.2546,0.247
+calm,dark clouds,"distance, broad",classic,3.107,3.108,2.933,2.903,2.867
+calm,dark clouds,distance,perfect,0,0,0,0,0
+calm,dark clouds,"distance, broad",perfect,0,0,0,0,0
+calm,dark clouds,distance,0.1,0.1411,0.1265,0.1356,0.149,0.1366
+calm,dark clouds,"distance, broad",0.1,1.058,1.019,1.039,1.031,1.043
+calm,"nebula, two filters",distance,untouched,1,1,1,1,1
+calm,"nebula, two filters","distance, broad",untouched,1,1,1,1,1
+calm,"nebula, two filters",light,untouched,1.002,1.001,0.9999,1.002,1.002
+calm,"nebula, two filters","light off, worst 5 %",untouched,0.05334,0.04933,0.04318,0.03607,0.04891
+calm,"nebula, two filters","light, S/N 4 to 5",untouched,1.09,0.9879,0.928,1.024,0.9232
+calm,"nebula, two filters","light, S/N 5 to 10",untouched,1.024,1.025,0.9527,1.022,0.9496
+calm,"nebula, two filters",invented,untouched,489,258,260,388,416
+calm,"nebula, two filters",contrast,untouched,1.02,1,0.9992,1.002,0.9858
+calm,"nebula, two filters",false structure,untouched,2.883,0.2961,0.3817,0.3742,3.462
+calm,"nebula, two filters",distance,classic,0.2134,0.3461,0.3233,0.2631,0.2088
+calm,"nebula, two filters","distance, broad",classic,1.508,1.825,1.738,1.876,1.544
+calm,"nebula, two filters",light,classic,0.9975,0.982,0.9932,0.9938,0.9991
+calm,"nebula, two filters","light off, worst 5 %",classic,0.07184,0.09928,0.08807,0.06135,0.05683
+calm,"nebula, two filters","light, S/N 4 to 5",classic,0.2557,0.6474,0.4073,0.5528,0.1953
+calm,"nebula, two filters","light, S/N 5 to 10",classic,0.4922,0.5857,0.5499,0.5698,0.367
+calm,"nebula, two filters",invented,classic,1,8,8,0,2
+calm,"nebula, two filters",contrast,classic,0.4698,0.8395,0.8169,0.8962,0.4704
+calm,"nebula, two filters",false structure,classic,0.8789,0.2658,0.3046,0.2193,0.943
+calm,"nebula, two filters",distance,perfect,0,0,0,0,0
+calm,"nebula, two filters","distance, broad",perfect,0,0,0,0,0
+calm,"nebula, two filters",light,perfect,1,1,1,1,1
+calm,"nebula, two filters","light off, worst 5 %",perfect,0,0,0,0,0
+calm,"nebula, two filters","light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,"nebula, two filters","light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,"nebula, two filters",invented,perfect,0,0,0,0,0
+calm,"nebula, two filters",contrast,perfect,1,1,1,1,1
+calm,"nebula, two filters",false structure,perfect,0,0,0,0,0
+calm,"nebula, two filters",distance,0.1,0.08667,0.1999,0.1725,0.1422,0.08021
+calm,"nebula, two filters","distance, broad",0.1,0.9458,1.028,0.9898,1.041,0.8827
+calm,"nebula, two filters",light,0.1,1,0.9946,0.9992,1.005,1.001
+calm,"nebula, two filters","light off, worst 5 %",0.1,0.04265,0.04266,0.03566,0.03869,0.03927
+calm,"nebula, two filters","light, S/N 4 to 5",0.1,0.6511,0.7794,0.6014,0.7091,0.4523
+calm,"nebula, two filters","light, S/N 5 to 10",0.1,0.9068,0.7647,0.7715,0.8335,0.808
+calm,"nebula, two filters",invented,0.1,1,0,0,1,3
+calm,"nebula, two filters",contrast,0.1,0.7338,0.9559,0.9448,0.9759,0.7183
+calm,"nebula, two filters",false structure,0.1,0.5703,0.1968,0.2133,0.1653,0.6012
+both,stars,distance,untouched,1,1,1,1,1
+both,stars,light,untouched,0.9752,0.9743,0.9763,0.9737,0.9751
+both,stars,"light off, worst 5 %",untouched,0.05838,0.05895,0.05858,0.07192,0.07112
+both,stars,"light, S/N 4 to 5",untouched,1.37,0.9709,1.111,1.039,1.131
+both,stars,"light, S/N 5 to 10",untouched,0.9704,0.9844,0.9528,0.9496,0.9034
+both,stars,invented,untouched,407,369,351,380,348
+both,stars,distance,classic,0.3791,0.371,0.3778,0.3743,0.3783
+both,stars,light,classic,1.07,1.072,1.08,1.086,1.08
+both,stars,"light off, worst 5 %",classic,0.1373,0.1539,0.1434,0.1603,0.1441
+both,stars,"light, S/N 4 to 5",classic,0.3681,0.2667,0.1499,0.1867,0.326
+both,stars,"light, S/N 5 to 10",classic,0.3636,0.3787,0.3881,0.3808,0.4119
+both,stars,invented,classic,19,16,16,14,16
+both,stars,distance,perfect,0,0,0,0,0
+both,stars,light,perfect,1,1,1,1,1
+both,stars,"light off, worst 5 %",perfect,0,0,0,0,0
+both,stars,"light, S/N 4 to 5",perfect,1,1,1,1,1
+both,stars,"light, S/N 5 to 10",perfect,1,1,1,1,1
+both,stars,invented,perfect,0,0,0,0,0
+both,stars,distance,0.1,0.1628,0.1612,0.1546,0.1553,0.1555
+both,stars,light,0.1,0.9867,0.9844,0.9842,0.9793,0.9849
+both,stars,"light off, worst 5 %",0.1,0.03967,0.03848,0.03032,0.04162,0.03398
+both,stars,"light, S/N 4 to 5",0.1,0.5938,0.6858,0.2658,0.7893,0.8573
+both,stars,"light, S/N 5 to 10",0.1,0.8517,0.9206,0.9182,0.9347,0.9333
+both,stars,invented,0.1,1,2,3,0,0
+both,corners,distance,untouched,1,1,1,1,1
+both,corners,light,untouched,0.9731,0.9738,0.9735,0.9735,0.9733
+both,corners,"light off, worst 5 %",untouched,0.06112,0.05268,0.05461,0.05677,0.05516
+both,corners,invented,untouched,361,341,324,349,303
+both,corners,long stars in the corners,untouched,1,1,1,1,1
+both,corners,distance,classic,0.3947,0.3919,0.3917,0.3918,0.3941
+both,corners,light,classic,1.086,1.08,1.084,1.088,1.079
+both,corners,"light off, worst 5 %",classic,0.1501,0.1571,0.1328,0.1471,0.1528
+both,corners,invented,classic,26,15,18,15,20
+both,corners,long stars in the corners,classic,1,1,1,1,1
+both,corners,distance,perfect,0,0,0,0,0
+both,corners,light,perfect,1,1,1,1,1
+both,corners,"light off, worst 5 %",perfect,0,0,0,0,0
+both,corners,invented,perfect,0,0,0,0,0
+both,corners,long stars in the corners,perfect,0,0,0,0,0
+both,corners,distance,0.1,0.05601,0.05743,0.05355,0.05877,0.06679
+both,corners,light,0.1,0.9935,0.9922,0.992,0.9913,0.9911
+both,corners,"light off, worst 5 %",0.1,0.03104,0.03473,0.03513,0.03502,0.03385
+both,corners,invented,0.1,0,1,0,0,1
+both,corners,long stars in the corners,0.1,0,0,0.03448,0,0.03704
+both,nebula,distance,untouched,1,1,1,1,1
+both,nebula,light,untouched,0.9774,0.9758,0.9767,0.9756,0.9729
+both,nebula,"light off, worst 5 %",untouched,0.04526,0.2985,0.05886,0.1716,0.1841
+both,nebula,"light, S/N 5 to 10",untouched,0.9175,0.946,0.8957,1.056,0.9324
+both,nebula,invented,untouched,405,451,365,408,399
+both,nebula,contrast,untouched,0.6995,0.8142,0.7778,0.8585,0.7832
+both,nebula,false structure,untouched,1.095,0.4661,0.4811,0.2725,0.8667
+both,nebula,distance,classic,0.513,0.7391,0.5728,0.6883,0.6567
+both,nebula,light,classic,1.071,1.029,1.062,1.031,1.044
+both,nebula,"light off, worst 5 %",classic,0.1456,0.9115,0.2239,0.3315,0.2966
+both,nebula,"light, S/N 5 to 10",classic,0.6716,0.8762,0.8795,0.8979,0.8427
+both,nebula,invented,classic,69,212,139,196,143
+both,nebula,contrast,classic,0.5163,0.7415,0.7066,0.9093,0.6306
+both,nebula,false structure,classic,0.6793,0.4487,0.4657,0.222,0.6206
+both,nebula,distance,perfect,0,0,0,0,0
+both,nebula,light,perfect,1,1,1,1,1
+both,nebula,"light off, worst 5 %",perfect,0,0,0,0,0
+both,nebula,"light, S/N 5 to 10",perfect,1,1,1,1,1
+both,nebula,invented,perfect,0,0,0,0,0
+both,nebula,contrast,perfect,1,1,1,1,1
+both,nebula,false structure,perfect,0,0,0,0,0
+both,nebula,distance,0.1,0.1825,0.24,0.2565,0.2229,0.2177
+both,nebula,light,0.1,1.018,1.022,1.015,1,1.025
+both,nebula,"light off, worst 5 %",0.1,0.05304,0.373,0.05645,0.1114,0.1121
+both,nebula,"light, S/N 5 to 10",0.1,1.121,1.037,1.093,1.069,1.031
+both,nebula,invented,0.1,11,67,58,117,27
+both,nebula,contrast,0.1,0.7983,0.895,0.8904,0.9754,0.7931
+both,nebula,false structure,0.1,0.4388,0.3333,0.3328,0.1733,0.4686
+both,colour,distance,untouched,1,1,1,1,1
+both,colour,star colour off,untouched,0.01916,0.01882,0.019,0.01781,0.01738
+both,colour,sky colour,untouched,1,1,1,1,1
+both,colour,"colour kept, S/N 4 to 10",untouched,1.345,1.02,0.9682,1.438,1.149
+both,colour,"colour kept, S/N 10 to 20",untouched,1.078,0.921,1.402,0.9693,0.9968
+both,colour,distance,classic,0.4272,0.4313,0.4332,0.4265,0.4306
+both,colour,star colour off,classic,0.02279,0.01898,0.01538,0.02075,0.0166
+both,colour,sky colour,classic,0.6422,0.6314,0.6539,0.6407,0.6384
+both,colour,"colour kept, S/N 4 to 10",classic,2.498,2.407,1.994,2.667,2.36
+both,colour,"colour kept, S/N 10 to 20",classic,1.767,1.598,1.771,1.448,1.585
+both,colour,distance,perfect,0,0,0,0,0
+both,colour,star colour off,perfect,0,0,0,0,0
+both,colour,sky colour,perfect,0,0,0,0,0
+both,colour,"colour kept, S/N 4 to 10",perfect,1,1,1,1,1
+both,colour,"colour kept, S/N 10 to 20",perfect,1,1,1,1,1
+both,colour,distance,0.1,0.09091,0.09104,0.08961,0.09013,0.09167
+both,colour,star colour off,0.1,0.01448,0.01684,0.01263,0.01538,0.01522
+both,colour,sky colour,0.1,0.07583,0.1082,0.08544,0.07263,0.08442
+both,colour,"colour kept, S/N 4 to 10",0.1,0.6237,0.6882,0.6223,0.7766,0.6981
+both,colour,"colour kept, S/N 10 to 20",0.1,0.7968,0.7619,0.775,0.6614,0.6791
+sharpen,corners,doubled stars,untouched,0,0.007812,0,0,0.003906
+sharpen,corners,doubled stars,classic,0,0,0,0,0
+sharpen,corners,doubled stars,perfect,0,0,0,0,0
+sharpen,corners,doubled stars,0.1,0,0,0,0,0
+sharpen,"corners, few stars",doubled stars,untouched,0,0,0,0,0.02041
+sharpen,"corners, few stars",doubled stars,classic,0,0,0,0,0
+sharpen,"corners, few stars",doubled stars,perfect,0,0,0,0,0
+sharpen,"corners, few stars",doubled stars,0.1,0,0,0,0,0
+calm,stripes,distance,untouched,1,1,1,1,1
+calm,stripes,"distance, broad",untouched,1,1,1,1,1
+calm,stripes,light,untouched,0.9989,1.001,0.9988,1,1.001
+calm,stripes,"light off, worst 5 %",untouched,0.03908,0.02585,0.03767,0.04241,0.03185
+calm,stripes,"light, S/N 4 to 5",untouched,0.9826,1.02,1.013,1.028,0.9917
+calm,stripes,"light, S/N 5 to 10",untouched,0.9995,0.9909,0.996,0.9903,0.9652
+calm,stripes,invented,untouched,340,298,367,327,374
+calm,stripes,distance,classic,0.2878,0.2879,0.2802,0.2843,0.2943
+calm,stripes,"distance, broad",classic,1.067,1.085,1.049,1.052,1.128
+calm,stripes,light,classic,0.9982,0.9987,0.997,0.9989,0.9993
+calm,stripes,"light off, worst 5 %",classic,0.05012,0.03412,0.03955,0.05101,0.03213
+calm,stripes,"light, S/N 4 to 5",classic,0.1987,0.1474,0.1977,0.2381,0.2195
+calm,stripes,"light, S/N 5 to 10",classic,0.4492,0.4453,0.454,0.4391,0.4059
+calm,stripes,invented,classic,0,0,1,0,0
+calm,stripes,distance,perfect,0,0,0,0,0
+calm,stripes,"distance, broad",perfect,0,0,0,0,0
+calm,stripes,light,perfect,1,1,1,1,1
+calm,stripes,"light off, worst 5 %",perfect,0,0,0,0,0
+calm,stripes,"light, S/N 4 to 5",perfect,1,1,1,1,1
+calm,stripes,"light, S/N 5 to 10",perfect,1,1,1,1,1
+calm,stripes,invented,perfect,0,0,0,0,0
+calm,stripes,distance,0.1,0.1238,0.1244,0.1288,0.1243,0.1266
+calm,stripes,"distance, broad",0.1,0.6889,0.6614,0.6791,0.601,0.6305
+calm,stripes,light,0.1,1,1.001,0.9994,0.9991,0.9998
+calm,stripes,"light off, worst 5 %",0.1,0.0311,0.02382,0.02682,0.03559,0.03247
+calm,stripes,"light, S/N 4 to 5",0.1,0.5869,0.6014,0.5994,0.6388,0.5924
+calm,stripes,"light, S/N 5 to 10",0.1,0.941,0.9274,0.931,0.9403,0.8942
+calm,stripes,invented,0.1,1,2,0,0,2
+calm,colour,"sky colour, 4 to 8 px",untouched,1,1,1,1,1
+calm,colour,"sky colour, 4 to 8 px",classic,0.2658,0.5832,0.4828,0.4761,0.2323
+calm,colour,"sky colour, 4 to 8 px",perfect,0,0,0,0,0
+calm,colour,"sky colour, 4 to 8 px",0.1,0.1546,0.481,0.376,0.4011,0.1154
+both,colour,"sky colour, 4 to 8 px",untouched,1,1,1,1,1
+both,colour,"sky colour, 4 to 8 px",classic,0.2366,0.229,0.2354,0.2252,0.2359
+both,colour,"sky colour, 4 to 8 px",perfect,0,0,0,0,0
+both,colour,"sky colour, 4 to 8 px",0.1,0.01469,0.01474,0.01387,0.01187,0.01312

@@ -1,0 +1,89 @@
+[project]
+name = "aletheia-astro"
+version = "0.1.0"
+description = "Sharpen and denoise linear astrophotos"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "The Aletheia project" }]
+keywords = ["astrophotography", "astronomy", "deconvolution", "denoising", "FITS"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+requires-python = ">=3.12,<3.14"  # sep has no wheels for 3.14
+dependencies = [
+    "astropy>=7.0",
+    "numpy>=2.1",
+    "safetensors>=0.5",
+    "scipy>=1.14",
+    "sep>=1.4.1",
+    "torch>=2.6",
+]
+
+[project.urls]
+Repository = "https://github.com/danielguthruf/aletheia"
+Examples = "https://astrostats.ch/tools/aletheia"
+
+[project.scripts]
+aletheia = "aletheia.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "aletheia"
+
+# PyTorch for NVIDIA cards by default. Without one: uv sync --no-group cu132 --group cpu
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=1.5.0",
+]
+cu132 = ["torch==2.15.0"]
+cpu = ["torch==2.15.0"]
+
+[tool.uv]
+default-groups = ["dev", "cu132"]
+conflicts = [[{ group = "cu132" }, { group = "cpu" }]]
+
+[tool.uv.sources]
+torch = [{ index = "torch-cu132", group = "cu132" }, { index = "torch-cpu", group = "cpu" }]
+
+[[tool.uv.index]]
+name = "torch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["E501"]  # long lines in texts, which the formatter leaves
+
+[tool.ty.src]
+include = ["src", "eval", "datasets"]  # tests use stand-ins for the nets
+
+[tool.ty.environment]
+extra-paths = ["eval", "datasets"]
+
+[tool.ty.analysis]
+allowed-unresolved-imports = ["sep"]  # has no types
+
+[tool.pytest]
+minversion = "9"
+testpaths = ["tests", "eval"]
+pythonpath = ["eval", "datasets"]  # made skies for both nets, and the scripts that make the training data
+addopts = ["-ra"]
+strict = true
+filterwarnings = ["error"]
