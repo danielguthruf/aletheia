@@ -9,7 +9,6 @@ import shutil
 import sys
 import urllib.request
 from collections.abc import Callable
-from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple, get_type_hints
 
@@ -21,8 +20,7 @@ HERE = Path(__file__).parent
 GOOD_FLAGS = 1 << 4 | 1 << 6 | 1 << 18 | 1 << 23 | 1 << 24  # Euclid flags of usable px
 
 
-@dataclass(frozen=True)
-class Product:
+class Product(NamedTuple):
     product: str
     field: str  # patch of sky
     url: str  # may end with "#bytes=a-b,c-d": only these bytes of the file
@@ -48,8 +46,7 @@ class Product:
     credit: str
 
 
-@dataclass(frozen=True)
-class Tile:
+class Tile(NamedTuple):
     product: str
     y: int  # px of a tile, from the image's corner
     x: int
@@ -103,14 +100,14 @@ def download(url: str, size: int, sha256: str, to: Path) -> Path:
         end = 0  # bytes of the spans so far
         for a, b in spans:
             end += b - a + 1
-            if (missing := end - f.tell()) > 0:  # the rest of the span: an earlier run may have fetched its start
+            while (missing := end - f.tell()) > 0:  # goes on where this or an earlier run was cut off
                 request = urllib.request.Request(url, headers={"Range": f"bytes={b + 1 - missing}-{b}"})
                 with urllib.request.urlopen(request, timeout=300) as r:
                     if r.status != 206:
                         raise OSError(f"{url}: the archive did not send the part asked for")
                     shutil.copyfileobj(r, f, 1 << 20)
-                if f.tell() < end:
-                    raise OSError(f"{url}: the connection ended early, the next run goes on from there")
+                if f.tell() == end - missing:
+                    raise OSError(f"{url}: the archive sends nothing more, the next run goes on from there")
     with open(part, "rb") as f:
         found = hashlib.file_digest(f, "sha256").hexdigest() if sha256 else ""
         f.seek(0)

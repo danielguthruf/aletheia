@@ -68,7 +68,7 @@ def pick_shape(shapes: Table, scale: float, rng: np.random.Generator, bright: bo
 def cut(tiles: Tiles, rng: np.random.Generator) -> tuple[float, int, tuple[slice, slice], np.ndarray, np.ndarray]:
     """(pixel scale, tile, window, px without data, valid px) of a random window with enough data."""
     unpack = lambda a, y, x, w: np.unpackbits(a[y : y + w], axis=-1)[:, x : x + w].astype(bool)
-    while True:
+    for _ in range(10_000):
         lo, hi = (SCALES[0], FINE) if rng.random() < FINE_SHARE else (FINE, SCALES[1])
         scale = math.exp(rng.uniform(math.log(lo), math.log(hi)))
         first, last = np.searchsorted(tiles.scale, scale * WIDE / TILE), np.searchsorted(tiles.scale, scale, "right")
@@ -87,6 +87,7 @@ def cut(tiles: Tiles, rng: np.random.Generator) -> tuple[float, int, tuple[slice
             sure = ndimage.minimum_filter(valid[rim : w - rim, rim : w - rim], 2 * grow + 1, mode="constant", cval=1)
             if 1 - sure.mean() <= MASKED:
                 return scale, j, np.s_[y : y + w, x : x + w], hard, valid
+    raise RuntimeError("no window with enough data in 10,000 tries: Calm needs more tiles")
 
 
 def draw_windows(tiles: Tiles, n: int, rng: np.random.Generator, bright: bool) -> Window:
@@ -98,7 +99,7 @@ def draw_windows(tiles: Tiles, n: int, rng: np.random.Generator, bright: bool) -
         if hard.any():
             image = image[tuple(ndimage.distance_transform_edt(hard, return_distances=False, return_indices=True))]
         pair = torch.from_numpy(np.stack([image, valid.astype(np.float32)]))[None]
-        pair = F.interpolate(pair, size=(WIDE, WIDE), mode="bilinear", antialias=True, align_corners=False)[0].numpy()
+        pair = F.interpolate(pair, size=(WIDE, WIDE), mode="bilinear", antialias=True)[0].numpy()
         depth = 10 ** rng.uniform(*np.log10(DEPTH)) * scale / tiles.scale[j] / tiles.noise[j]
         rows.append((pair[0] * np.float32(depth), pair[1], scale, tiles.fwhm[j] / scale))
     image, valid, scale, own = (np.array(v) for v in zip(*rows, strict=True))

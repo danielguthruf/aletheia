@@ -11,8 +11,8 @@ and burnt-out stars, took out noise, and changed their px size.
 - Data from ESA/Euclid/Euclid Consortium/NASA/ERO2024, https://doi.org/10.57780/esa-qmocze3. Image processing by J.-C.
   Cuillandre (CEA Paris-Saclay), G. Anselmi.
 
-We fetch them from the NASA/IPAC Infrared Science Archive (IRSA), which is funded by NASA and operated by the California
-Institute of Technology.
+This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and
+Space Administration and operated by the California Institute of Technology.
 
 [ESA's terms](https://www.cosmos.esa.int/web/esdc/terms-and-conditions) ask for a written permission before any commercial
 use.
@@ -52,7 +52,7 @@ and their radii beside those of burnt-out stars that we found, are under
 ## Real nights
 
 Sharpen learned the noise of a camera from our own nights only. Calm learned from real nights in half of its steps, and
-much of its noise comes from them. Besides our own, M 51 and NGC 1499, these are:
+much of its noise comes from them. Besides ours of M 51 and NGC 1499, Calm's are:
 
 | | |
 |---|---|
@@ -62,7 +62,7 @@ much of its noise comes from them. Besides our own, M 51 and NGC 1499, these are
 | M 51, the Leo Triplet and the Rosette, with a DSLR | © Santiago Rodriguez, [SR Astrophysics](https://amor.cms.hu-berlin.de/~rodrigus/datasets.html); free for personal use, public use with written permission |
 | NGC 6946, with an Apogee camera | Wei-Hao Wang, whose name is in the files, [shared on AstroBin](https://app.astrobin.com/forum/topic/2891/all-my-raw-files-are-or-will-be-public-online); free to download, with limits on the use |
 
-Neither these images nor Calm's net, which learned from them, is passed on here.
+These images are not passed on here.
 
 ## Ours
 

@@ -5,10 +5,10 @@ in every colour, seeing, tracking errors and scattered light. Writes sharpen/sha
 (n, 257, 257), fp32, each with a table of star widths. Calm's also get nine real stars, which are downloaded."""
 
 import math
-from dataclasses import dataclass
 from itertools import pairwise
 from multiprocessing import Pool
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 from astropy.table import Table
@@ -26,8 +26,7 @@ COLOURS = {
 }  # nm; middle, width of filter
 
 
-@dataclass(frozen=True)
-class Telescope:
+class Telescope(NamedTuple):
     net: str
     scale: float  # "/px
     colour: str

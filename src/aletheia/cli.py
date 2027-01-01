@@ -77,7 +77,7 @@ def parser() -> argparse.ArgumentParser:
         return p
 
     p = tool(sharpen, "narrower, round stars and finer detail; the noise stays")
-    about = "new star width as a share of the old one: smaller is sharper, trained down to .22"
+    about = "new star width as a share of the old one, but at least .8 px: smaller is sharper, trained down to .22"
     p.add_argument("--sharpness", type=between(0.05, 1), default=0.28, help=f"{about} (default: %(default)s)")
     about = "divides the result, so that star peaks fit (default: %(default)g)"
     p.add_argument("--headroom", type=between(1, 1000), default=4.0, help=about)
@@ -87,7 +87,7 @@ def parser() -> argparse.ArgumentParser:
     for kind, default in ("fine", 0.9), ("coarse", 1.0), ("colour", 1.0):
         about = f"{kind} noise taken out, 0 to 1 (default: %(default)g)"
         p.add_argument(f"--{kind}", type=between(0, 1), default=default, help=about)
-    about = "other stacks of the same field, registered to it"
+    about = "other stacks of the same field, registered to it; goes last"
     p.add_argument("--with", dest="others", type=Path, nargs="+", default=[], help=about)
     p.add_argument("--scale", type=between(0.01, 100), help="arcseconds per px, instead of the header's")
     p.add_argument("--saturation", type=float, help="level at which stars are burnt out, instead of finding it")

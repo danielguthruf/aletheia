@@ -18,12 +18,13 @@ SMALLEST = 192  # px a side
 
 def read(path: Path) -> tuple[np.ndarray, fits.Header]:
     """First image of a FITS file as fp32, (H, W) or (3, H, W), NaN where not finite, and its header."""
-    try:
-        with open(path, "rb") as f, fits.open(f, memmap=False) as hdus:  # astropy leaves files open that it cannot read
-            hdu = next((h for h in hdus if h.data is not None and h.data.ndim >= 2), None)
-            first = hdus[0].header
-    except (OSError, TypeError, ValueError, KeyError) as e:
-        raise ValueError(f"{path} is damaged or not a FITS file: save the stack as FITS, 32-bit float") from e
+    with open(path, "rb") as f:  # astropy leaves files open that it cannot read
+        try:
+            with fits.open(f, memmap=False) as hdus:
+                hdu = next((h for h in hdus if h.data is not None and h.data.ndim >= 2), None)
+                first = hdus[0].header
+        except (OSError, TypeError, ValueError, KeyError) as e:
+            raise ValueError(f"{path} is damaged or not a FITS file: save the stack as FITS, 32-bit float") from e
     if hdu is None:
         raise ValueError(f"{path} holds no image")
     header = hdu.header
@@ -67,8 +68,10 @@ def black(planes: np.ndarray) -> np.ndarray:
     """Px that are 0 or the darkest of their plane, or smoother than noise: a border after gradient removal. Burnt-out
     stars are smooth too, but bright."""
     bend = np.abs(np.diff(planes, 2))
-    flat = np.pad(bend < 0.01 * np.nanmedian(bend, (1, 2), keepdims=True), ((0, 0), (0, 0), (2, 2)))
-    smooth = flat[..., 2:] | flat[..., 1:-1] | flat[..., :-2]
+    flat = bend < 0.01 * np.nanmedian(bend, (1, 2), keepdims=True)
+    # four px in line: three are in every frame of a colour camera, whose missing px are means of their neighbours
+    flat = np.pad(flat[..., 1:] & flat[..., :-1], ((0, 0), (0, 0), (3, 3)))
+    smooth = flat[..., 3:] | flat[..., 2:-1] | flat[..., 1:-2] | flat[..., :-3]
     smooth &= planes <= np.nanmedian(planes, (1, 2), keepdims=True)
     return (planes == 0) | (planes == np.nanmin(planes, (1, 2), keepdims=True)) | smooth
 
@@ -101,7 +104,10 @@ def fill(image: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
             p[e] = rng.normal(sky, 1.4826 * usual / 2**0.5)
     if any(np.median(p) - p.min() > 0.05 * (p.max() - p.min()) for p in planes):
         log.warning("the image looks stretched: use the linear one (a small crop without bright stars may be fine)")
-    if any(np.mean(p[~e] == p[~e].min()) > 0.05 for p, e in zip(planes, empty, strict=True)):
+    cut = max(np.mean(p[~e] == p[~e].min()) for p, e in zip(planes, empty, strict=True))
+    if cut > 0.4:  # from about half on the noise measures 0, and its grains become bright stars
+        raise ValueError(f"the sky is cut off: {cut:.0%} of the px are at its darkest level. Keep it above 0")
+    if cut > 0.05:
         log.warning("the sky is cut off at its darkest: noise may turn into faint points; keep the sky above 0")
     return planes, empty
 

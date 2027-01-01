@@ -5,16 +5,14 @@ and satellite trails are masked and filled from their surroundings, and the nois
 image.npy (fp16, microjansky per px times the product's gain) and, as packed bits, valid.npy, hard.npy (no data near:
 never to be shown to a net) and star.npy (light of stars, for star-free scenes)."""
 
-import csv
-import gzip
 import math
 import sys
 import warnings
-from collections import defaultdict
 from http.client import HTTPException
 from pathlib import Path
 
 import numpy as np
+from astropy.table import Table
 from products import HERE, Cut, Product, Tile, arguments, around, cut, fetch, read, rows, tiles_of
 from scipy import ndimage
 
@@ -192,11 +190,8 @@ def clean(seen: Cut, p: Product, t: Tile, stars: np.ndarray) -> tuple[np.ndarray
 
 def read_stars(path: Path) -> dict[str, np.ndarray]:
     """{product: (n, 4) x, y and radius in px of its tiles, and 1 for a star, 0 for more of a star's light}."""
-    stars = defaultdict(list)
-    with gzip.open(path, "rt", newline="") as f:
-        for r in csv.DictReader(f):
-            stars[r["product"]].append([float(r[k]) for k in ("x", "y", "r", "star")])
-    return {name: np.array(s) for name, s in stars.items()}
+    stars = Table.read(path, format="csv").group_by("product").groups
+    return {s["product"][0]: np.array([s[k] for k in ("x", "y", "r", "star")], float).T for s in stars}
 
 
 def make(p: Product, tiles: list[Tile], stars: np.ndarray, raw: Path, out: Path) -> None:

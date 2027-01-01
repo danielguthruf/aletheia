@@ -37,7 +37,7 @@ class Broad(nn.Module):
 
     def forward(self, h: torch.Tensor, light: torch.Tensor) -> torch.Tensor:
         a = self.body(torch.cat([F.avg_pool2d(h, 2), 32 * F.avg_pool2d(light, 16)], 1))
-        return h + F.interpolate(self.out(a), scale_factor=2, mode="bilinear", align_corners=False)
+        return h + F.interpolate(self.out(a), scale_factor=2, mode="bilinear")
 
 
 class Net(nn.Module):
@@ -117,7 +117,7 @@ def surface(m: torch.Tensor) -> torch.Tensor:
     m = torch.where((m - middle).abs() > 0.5, middle, m)
     k = torch.tensor([0.25, 0.5, 0.25], device=m.device, dtype=m.dtype)
     m = F.conv2d(extend(m), (k[:, None] * k)[None, None])
-    up = F.interpolate(extend(extend(m)), scale_factor=BOX, mode="bilinear", align_corners=False)
+    up = F.interpolate(extend(extend(m)), scale_factor=BOX, mode="bilinear")
     up = F.avg_pool2d(F.avg_pool2d(up, (BOX + 1, 1), stride=1), (1, BOX + 1), stride=1)  # 15x faster than in 2D
     rim = 3 * BOX // 2
     return up[..., rim:-rim, rim:-rim]

@@ -136,7 +136,7 @@ def keep_glow_colour(before: np.ndarray, after: np.ndarray, fwhm: float) -> np.n
         was, now = glow(before[box], r, radii), glow(out[box], r, radii)
         share = np.clip(now.sum(0) / np.maximum(was.sum(0), 1e-9), 0, 1)
         core = (size[k] / np.pi) ** 0.5
-        start = max(fwhm, 3)  # px from the core, whose light `glow` smooths outwards
+        start = max(fwhm, 2.3)  # px from the core; nearer, `glow` smears the light of narrow cores
         weight = np.clip((radii - core - start) / (2 * start), 0, 1) * np.clip((0.9 * far - radii) / (0.2 * far), 0, 1)
         weight *= now.sum(0) > 0  # no glow where the surroundings are brighter
         out[box] += np.stack([np.interp(r, radii, p) for p in weight * (share * was - now)])

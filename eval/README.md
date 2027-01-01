@@ -23,7 +23,7 @@ Sharpen, a wavelet filter for Calm) and the **perfect** one.
 | Sharpen: stars | star width | 2.34 | 1.33 | **1.01** | 1 |
 | Sharpen: stars | light | .95 | 1.01 | **.99** | 1 |
 | Sharpen: stars | invented | 0 | 4.2 | **0** | 0 |
-| Sharpen: pairs | pairs under 1 width seen as two | .07 | .03 | **.79** | 1 |
+| Sharpen: pairs | pairs .7 to 1 width apart seen as two | .07 | .03 | **.79** | 1 |
 | Sharpen: corners | long stars in the corners | 1 | 1 | **.06** | 0 |
 | Sharpen: corners, few stars | long stars in the corners | 1 | 1 | **.76** | 0 |
 | Sharpen: nebula | false structure | .31 | .7 | **.18** | 0 |
@@ -37,10 +37,10 @@ Sharpen, a wavelet filter for Calm) and the **perfect** one.
 | both: nebula | invented | 406 | 152 | **56** | 0 |
 
 *distance*: 0 is the perfect answer, 1 the untouched image. *light*: of a typical star, over the true one. *invented*:
-points per image where there is no star. *false structure*: the wrong part of a nebula's detail. The functions in
-`sharpen.py`, `calm.py` and `both.py` say how each sky is made and each number is measured; a new one is a function and
-a line in `SKIES`. `uv run --no-sync pytest eval` checks the measures themselves.
+points per image where there is no star, at least 5 times the noise for Sharpen and 3 times for Calm. *false structure*:
+the wrong part of a nebula's detail. The functions in `sharpen.py`, `calm.py` and `both.py` say how each sky is made and
+each number is measured; a new one is a function and a line in `SKIES`. `uv run --no-sync pytest eval` checks the
+measures themselves.
 
-What this can't show: the skies are made, except for the nebulae, which come from Hubble images. Real images can fail
-in other ways. Neither net trained within 1 degree of these nebulae, but we did compare versions of
-Sharpen on them.
+What this can't show: only the nebulae are real, from Hubble images. On real nights Calm also leaves some 100 false dots
+per megapixel. Neither net trained within 1 degree of these nebulae, but we did compare versions of Sharpen on them.

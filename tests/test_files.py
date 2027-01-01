@@ -7,6 +7,7 @@ from urllib.error import HTTPError
 import numpy as np
 import pytest
 from astropy.io import fits
+from scipy import ndimage
 
 from aletheia import cli, files, nets
 from aletheia.calm import calm_image
@@ -97,8 +98,9 @@ def test_calm_asks_for_a_scale_that_the_header_lacks(tmp_path, monkeypatch):
 def test_every_option_and_the_header_reach_the_tools(tmp_path, monkeypatch):
     seen, there = [], {"XPIXSZ": 3.76, "FOCALLEN": 800.0, "SATURATE": 0.9}
     image = save(tmp_path / "in.fits", np.ones((3, 200, 300)), **there)
+    other = save(tmp_path / "other.fits", np.full((3, 200, 300), 2))
     for tool in ("sharpen", "calm"):
-        monkeypatch.setattr(f"aletheia.{tool}.load_net", lambda *a: "net")
+        monkeypatch.setattr(f"aletheia.{tool}.load_net", lambda path, device: (path, device))
         monkeypatch.setattr(f"aletheia.{tool}.{tool}_image", lambda y, *a, **k: seen.append((*a, *k.values())) or y)
 
     def told(tool: str, *options: str) -> tuple:
@@ -106,16 +108,18 @@ def test_every_option_and_the_header_reach_the_tools(tmp_path, monkeypatch):
         cli.main()
         return seen[-1]
 
-    assert told("sharpen") == (0.28, None, "net", False)
-    assert told("sharpen", "--sharpness", ".5", "--fwhm", "4", "--quick") == (0.5, 4, "net", True)
+    assert told("sharpen") == (0.28, None, (None, None), False)
+    assert told("sharpen", "--sharpness", ".5", "--fwhm", "4", "--quick") == (0.5, 4, (None, None), True)
+    assert told("sharpen", "--net", str(other), "--device", "cpu")[2] == (other, "cpu")
     # not the header's SATURATE: stacks often keep that of a single exposure
-    assert told("calm") == (pytest.approx(0.969, abs=1e-3), None, None, [], "net", 0.9, 1, 1)
+    assert told("calm") == (pytest.approx(0.969, abs=1e-3), None, None, [], (None, None), 0.9, 1, 1)
     assert told("calm", "--fine", "0")[5] == 0
-    assert "calm in.fits 3.fits --fine 0" in str(fits.getheader(tmp_path / f"{len(seen) - 1}.fits")["HISTORY"])
+    assert "calm in.fits 4.fits --fine 0" in str(fits.getheader(tmp_path / f"{len(seen) - 1}.fits")["HISTORY"])
     numbers = {"scale": 2, "fwhm": 3, "saturation": 0.5, "fine": 0.1, "coarse": 0.2, "colour": 0.3}
     options = [text for name, number in numbers.items() for text in (f"--{name}", str(number))]
-    scale, fwhm, level, others, *rest = told("calm", *options, "--with", str(image), str(image))
-    assert (scale, fwhm, level, len(others), *rest) == (2, 3, 0.5, 2, "net", 0.1, 0.2, 0.3)
+    scale, fwhm, level, others, *rest = told("calm", *options, "--net", str(other), "--with", str(image), str(other))
+    assert (scale, fwhm, level, *rest) == (2, 3, 0.5, (other, None), 0.1, 0.2, 0.3)
+    assert [o.max() for o in others] == [1, 2]
 
 
 def test_each_colour_has_its_own_headroom(tmp_path, tool, monkeypatch, caplog):
@@ -227,9 +231,17 @@ def test_a_stretched_image_and_a_sky_cut_off_at_0_are_warned_about(caplog):
     files.fill(np.pad(y, 20))
     assert not caplog.records
     files.fill(np.arcsinh((y + 10) / 5))
-    files.fill(y.clip(0))
+    files.fill(y.clip(np.quantile(y, 0.1)))
     stretched, cut_off = caplog.messages
     assert "stretched" in stretched and "cut off" in cut_off
+    with pytest.raises(ValueError, match="sky is cut off"):
+        files.fill(y.clip(0))
+
+
+def test_a_frame_of_a_colour_camera_has_no_border():
+    red = np.zeros((400, 400))
+    red[::2, ::2] = (sky(5, 300, red.shape) + np.linspace(0, 60, 400))[::2, ::2]  # the others are means of these
+    assert files.fill(ndimage.convolve(red, np.outer([1, 2, 1], [1, 2, 1]) / 4))[1].sum() < 20
 
 
 def test_a_gap_is_filled_with_the_sky_beside_it():

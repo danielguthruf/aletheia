@@ -20,8 +20,10 @@ from scipy import ndimage
 from scipy.signal import fftconvolve
 
 from aletheia import files
-from aletheia.calm.measure import gaussian_fwhm, ground, noise_sigma, pixel_scale
+from aletheia.calm.finish import compact
+from aletheia.calm.measure import AS_GAUSSIAN, AS_MOFFAT, ground, pixel_scale
 from aletheia.filters import binned, blur, highest, mad
+from aletheia.sharpen.measure import star_widths
 from aletheia.sharpen.net import WINDOW as CROP
 
 EDGE, STEP = 32, 32  # px: border left out, step between corners
@@ -104,7 +106,7 @@ def read(path_a: str, path_b: str) -> Night:
     if not unit > 0:
         raise ValueError(f"{path_a}, {path_b}: no noise to measure between them")
     middle = tuple(slice(max(n // 2 - 1500, 0), n // 2 + 1500) for n in both.shape)
-    fwhm = gaussian_fwhm(both[middle], noise_sigma(both[middle]))
+    fwhm = float(np.interp(star_widths(both[middle][None])[0], AS_MOFFAT, AS_GAUSSIAN))
     var_a, var_b = (np.where(seen, var / w / unit**2, 0).astype(np.float32) for w in (wa, wb))
     return Night((a - sky) / unit, (b - sky) / unit, var_a, var_b, good, burnt, sky / unit, scale, fwhm)
 
@@ -155,7 +157,7 @@ def tiles(z: np.ndarray, real: np.ndarray, n: int, rng: np.random.Generator) -> 
 
 def star_light(night: Night) -> float:
     """Flux of the stars in b relative to a: not 1 after clouds or a focus change."""
-    fa, fb = (blur(p - blur(p, 2 * night.fwhm), night.fwhm / 2.355) for p in (night.a, night.b))
+    fa, fb = (compact(p, night.fwhm) for p in (night.a, night.b))
     star = (fa == highest(fa, 3 * night.fwhm)) & (fa > 20) & (fa < 300) & night.good
     return float(np.median(fb[star] / fa[star]))
 
@@ -176,7 +178,7 @@ def pairs(night: Night, real: np.ndarray, rng: np.random.Generator) -> np.ndarra
         b += surface(a - b, v > 0)
     if abs(star_light(night) - 1) >= 0.015:
         for a, b, v in w:
-            s = blur((a + b) / 2 - blur((a + b) / 2, 2 * night.fwhm), night.fwhm / 2.355)
+            s = compact((a + b) / 2, night.fwhm)
             v[grown(abs(s) > 5 * mad(s), int(2 * night.fwhm))] = 0
     return w.clip(-6e4, 6e4).astype(np.float16)
 
@@ -200,8 +202,11 @@ def main(table: Path, out: Path) -> None:
     for row in nights:
         name, night = row["name"], read(row["a"], row["b"])
         z, real = noise_of(night, rng)
+        free = corners(real, CROP, 0.95)
+        if not len(free):
+            raise ValueError(f"{name}: no square of {CROP} px without stars")
         np.save(noise / f"{name}.npy", z.astype(np.float16))
-        np.save(noise / f"{name}.corners.npy", corners(real, CROP, 0.95))
+        np.save(noise / f"{name}.corners.npy", free)
         stock += tiles(z, real, TILES // len(nights), rng)
         measured = {"scale": night.scale, "fwhm": night.fwhm}
         np.save(calm / f"pairs/{name}.npy", pairs(night, real, rng))

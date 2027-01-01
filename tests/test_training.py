@@ -76,6 +76,7 @@ def test_a_training_learns_stops_and_goes_on(tmp_path, monkeypatch):
         run(400, seed=8)
     rows = [json.loads(line) for line in log.read_text().splitlines()]
     assert [row["step"] for row in rows] == list(range(50, 401, 50)) and rows[-1]["px"] < 0.01 * rows[0]["px"]
+    assert rows[-1]["rate"] < 0.5 * rows[0]["rate"]
     whole, last = load_file(tmp_path / "at once/net_400.safetensors"), torch.load(tmp_path / "stopped/last.pt")
     assert torch.equal(last["mean"]["weight"], whole["weight"])
     assert not torch.equal(last["net"]["weight"], whole["weight"])

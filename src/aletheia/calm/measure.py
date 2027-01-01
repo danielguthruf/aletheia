@@ -1,4 +1,4 @@
-"""Measurements on an image and its header: pixel scale, star width, noise."""
+"""Measurements on an image and its header: pixel scale, sky, noise."""
 
 import contextlib
 import math
@@ -9,14 +9,13 @@ import sep
 from astropy.io import fits
 from astropy.wcs import WCS, FITSFixedWarning
 from astropy.wcs.utils import proj_plane_pixel_scales
-from scipy import ndimage, optimize, stats
-from scipy.spatial import KDTree
+from scipy import ndimage
 
 from aletheia.filters import blur, mad
 
+# px: star FWHM by a Moffat fit, as for --fwhm, and by a Gaussian fit, as the net and the steps after it take it
+AS_MOFFAT, AS_GAUSSIAN = (1, 2, 3.5, 5, 7, 9), (1.2, 2.23, 3.86, 5.48, 7.44, 9.1)
 SKY_MIN = 20  # noise units: lowest sky level told to the net, for images whose sky was subtracted
-sep.set_extract_pixstack(10_000_000)  # px per object: a nebula can fill the image
-sep.set_sub_object_limit(100_000)  # merged stars per object: globular clusters have thousands
 
 
 def number(header: fits.Header, name: str) -> float:
@@ -56,7 +55,7 @@ def shift_between(a: np.ndarray, b: np.ndarray) -> tuple[int, int] | None:
 
 def ground(image: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
     """Background under the stars."""
-    return sep.Background(np.ascontiguousarray(image, np.float32), mask=mask, bw=32, bh=32, fw=3, fh=3).back()
+    return sep.Background(np.ascontiguousarray(image, np.float32), mask=mask, bw=32, bh=32).back()
 
 
 def sky_level(image: np.ndarray) -> float:
@@ -81,45 +80,6 @@ def noise_sigma(image: np.ndarray) -> float:
 
     # variance 1 + 1/2
     return mad(np.concatenate([off(a, good), off(a.T, good.T)])) / math.sqrt(1.5)
-
-
-# px: star FWHM by a Moffat fit, as for --fwhm, and by the Gaussian fit below
-AS_MOFFAT, AS_GAUSSIAN = (1, 2, 3.5, 5, 7, 9), (1.2, 2.23, 3.86, 5.48, 7.44, 9.1)
-
-
-def gaussian_fwhm(image: np.ndarray, sigma: float, saturation: float = math.inf) -> float:
-    """Mean Gaussian FWHM (px) of up to 100 isolated, unsaturated stars, without broader sources such as knots of a
-    nebula."""
-    sky = ground(image)
-    flat = np.ascontiguousarray(image - sky, np.float32)
-    found = sep.extract(flat, 5, err=sigma, minarea=5)
-    at = np.c_[found["y"], found["x"]]
-    snr = found["flux"] / (sigma * np.sqrt(np.maximum(found["npix"], 1)))
-    good = (found["flag"] == 0) & (KDTree(at).query(at, 2)[0][:, 1] > 20) & (snr > 20) & (snr < 1000)
-    good &= (found["b"] / found["a"] > 0.7) & np.all((at > 16) & (at < np.array(image.shape) - 16), 1)
-    good &= found["peak"] < 0.5 * (saturation - float(np.median(sky)))
-    if good.sum() < 3:
-        few = f"too few clear stars to measure ({good.sum()})"
-        raise ValueError(f"{few}: give the star width (FWHM) in px with --fwhm, after Sharpen often about 1.2")
-    at = np.round(at[good][np.argsort(-snr[good])]).astype(int)
-    stamps = np.array([flat[y - 5 : y + 6, x - 5 : x + 6] for y, x in at])
-    over = stamps - np.median(stamps[:, (0, -1)], (1, 2), keepdims=True)
-    peaked = over[:, 4:7, 4:7].sum((1, 2)) / np.abs(over).sum((1, 2))
-    stars = (stamps / over.sum((1, 2), keepdims=True))[peaked > 0.7 * np.percentile(peaked, 90)][:100]
-    star = np.clip(stats.trim_mean(stars, 0.2), 0, None)
-    return gaussian_fit(np.pad((star / star.sum()).astype(np.float32), 2))
-
-
-def gaussian_fit(star: np.ndarray) -> float:
-    r = len(star) // 2
-    yy, xx = np.mgrid[-r : r + 1, -r : r + 1]
-
-    def miss(p: np.ndarray) -> np.ndarray:
-        top, sigma, x, y, under = p
-        return (top * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * sigma**2)) + under - star).ravel()
-
-    fit, _ = optimize.leastsq(miss, [star.max(), 1.5, 0, 0, 0])
-    return float(2.3548 * abs(fit[1]))
 
 
 def expected_noise(light: np.ndarray, sigma: float, sky: float) -> np.ndarray:

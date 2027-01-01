@@ -7,7 +7,7 @@ uv run --no-sync eval/run.py sharpen --save 0.2                  keep the number
 uv run --no-sync eval/run.py sharpen --baselines                 also the untouched image, a classic one and the best
 
 Each sky comes in five versions, the same ones every time, so old and new are compared one by one. "worse" or "better"
-is a number that moved away from the best answer's or towards it by more than chance does. Ends with an error if
+is a number that moved away from the best answer's or towards it; some do so by chance. Ends with an error if
 anything got worse."""
 
 import argparse

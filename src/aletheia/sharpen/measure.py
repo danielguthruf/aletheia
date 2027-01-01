@@ -14,25 +14,28 @@ from aletheia.filters import noise_sigma
 log = logging.getLogger("aletheia")
 
 HALF = 12  # px, half the stamp of a star
+BROADEST = 16  # px, widest star that is fitted
 sep.set_extract_pixstack(10_000_000)  # px per object: a galaxy can fill the image
+sep.set_sub_object_limit(100_000)  # merged stars per object: globular clusters have thousands
 
 
-def over_sky(y: np.ndarray) -> np.ndarray:
-    """y minus its background."""
-    return y - sep.Background(y, bw=64, bh=64).back()
+def over_sky(y: np.ndarray, size: int = 64) -> np.ndarray:
+    """y minus its background, measured in squares of `size` px."""
+    return y - sep.Background(y, bw=size, bh=size).back()
 
 
 def moffat_fwhm(y: np.ndarray) -> float:
     """Median Moffat FWHM (px) of up to 60 bright, unsaturated stars; NaN with fewer than 3. Only of the narrow ones, as
     many points in a nebula are broader knots."""
-    y = over_sky(y.astype(float))
+    y = over_sky(y.astype(float), 32)
     sigma = noise_sigma(y)
-    found = sep.extract(y, 30, err=sigma, minarea=5, deblend_nthresh=1)
+    found = sep.extract(y, 15, err=sigma, minarea=5)
     at = np.rint([found["y"], found["x"]]).astype(int).T
     inside = ((at >= HALF) & (at < np.array(y.shape) - HALF)).all(1)
     good = inside & (found["flag"] == 0) & (found["peak"] < 0.5 * y.max())
     brightest = at[good][np.argsort(-found["peak"][good])][:60]
     widths = np.array([fit_fwhm(y, *star) for star in brightest])
+    widths = widths[widths < 0.99 * BROADEST]  # else it is no star
     stars = widths[widths < 2 * np.percentile(widths, 20)] if len(widths) else widths
     return float(np.median(stars)) if len(stars) >= 3 else math.nan
 
@@ -43,7 +46,8 @@ def star_widths(planes: np.ndarray) -> list[float]:
     unknown = np.isnan(widths)
     if unknown.all():
         raise ValueError(
-            "too few clear stars: is the image linear? If so, give the star width (FWHM) in px with --fwhm"
+            "too few clear stars: is the image linear? If so, give the star width (FWHM) in px with --fwhm, "
+            "after Sharpen often about 1.2"
         )
     if unknown.any():
         log.warning("a colour has too few clear stars to measure: it is taken to be as sharp as the others")
@@ -59,7 +63,7 @@ def fit_fwhm(y: np.ndarray, y0: int, x0: int) -> float:
         r2 = (v - x) ** 2 + (v[:, None] - y) ** 2
         return (top * (1 + 4 * r2 / fwhm**2 * (2 ** (1 / beta) - 1)) ** -beta - stamp).ravel() / stamp.max()
 
-    low, high = (0, -3, -3, 0.8, 1.2), (np.inf, 3, 3, 16, 12)
+    low, high = (0, -3, -3, 0.8, 1.2), (np.inf, 3, 3, BROADEST, 12)
     return optimize.least_squares(miss, (stamp.max(), 0, 0, 3, 3), bounds=(low, high), max_nfev=40).x[3]
 
 

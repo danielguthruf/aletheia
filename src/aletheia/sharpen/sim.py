@@ -66,6 +66,7 @@ class Stock:
             if not p.name.endswith(".corners.npy")
         ]
         self.device = device
+        print(f"{len(self.scenes)} scenes, {len(self.frames)} frames of real noise")
 
     def read(self, b: int, rng: np.random.Generator) -> tuple[torch.Tensor, torch.Tensor]:
         """b random scenes, flipped or rotated, and their px noise."""

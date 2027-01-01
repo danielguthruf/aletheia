@@ -12,7 +12,7 @@ from aletheia.calm.net import BOX, GAUSS, TOLD, Net, background, condition, nois
 from aletheia.files import clip_level
 from aletheia.filters import binned, blur, highest
 
-TILE, MARGIN = 512, 128  # px; the margin is what the net sees beyond a tile
+TILE, MARGIN = 1024, 128  # px; the margin is what the net sees beyond a tile
 COARSE_AS = 1.0, 3.5  # "/px and star width told to the net for binned images, found by trial
 COLOUR_WEIGHT = 0.7  # of the colour pass against the colour of the single channels
 
@@ -100,7 +100,7 @@ def coarse_change(
 def enlarge(a: np.ndarray, k: int, shape: tuple[int, ...]) -> np.ndarray:
     """Bilinear, cut or edge-padded to `shape`."""
     t = torch.from_numpy(a)[None, None]
-    large = F.interpolate(t, scale_factor=k, mode="bilinear", align_corners=False)[0, 0, : shape[0], : shape[1]].numpy()
+    large = F.interpolate(t, scale_factor=k, mode="bilinear")[0, 0, : shape[0], : shape[1]].numpy()
     return np.pad(large, [(0, n - m) for n, m in zip(shape, large.shape, strict=True)], mode="edge")
 
 

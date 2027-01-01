@@ -1,7 +1,7 @@
 """Calm: remove the noise from a linear image without changing its stars and structures.
 
-The net runs on each colour and on their weighted sum, the guide. Structure comes from the guide, colour from the
-channels."""
+The net runs on each colour and on their weighted sum. Structure comes from its result for the sum, the guide, and
+colour from the channels."""
 
 import logging
 import math
@@ -16,7 +16,6 @@ from aletheia.calm.measure import (
     AS_GAUSSIAN,
     AS_MOFFAT,
     SKY_MIN,
-    gaussian_fwhm,
     noise_sigma,
     noisy_borders,
     shift_between,
@@ -27,6 +26,7 @@ from aletheia.calm.net import SCALES, Net
 from aletheia.calm.passes import all_passes
 from aletheia.files import clip_level, fill
 from aletheia.nets import load
+from aletheia.sharpen.measure import star_widths
 
 log = logging.getLogger("aletheia")
 
@@ -104,7 +104,7 @@ def calm_image(
     planes, empty = fill(image)
     n = len(planes)
     noise = np.array([noise_sigma(p) for p in planes], np.float32)
-    if n == 3:  # the guide, which has the least noise
+    if n == 3:  # their weighted sum, which has the least noise
         planes = np.concatenate([planes, channel_mean(planes, noise)[None]])
         noise = np.append(noise, np.float32(noise_sigma(planes[-1])))
     skies = np.array([sky_level(p) for p in planes], np.float32)[:, None, None]
@@ -118,12 +118,8 @@ def calm_image(
     saturations = [clip_level(p) if saturation is None else saturation for p in planes]
     field = Field(planes, noise, skies, saturations, registered(planes[-1], others))
 
-    # from here on the Gaussian width
-    if fwhm:
-        gauss = float(np.interp(fwhm, AS_MOFFAT, AS_GAUSSIAN))
-    else:
-        gauss = gaussian_fwhm(planes[-1], noise[-1], saturations[-1])
-        fwhm = float(np.interp(gauss, AS_GAUSSIAN, AS_MOFFAT))
+    fwhm = fwhm or star_widths(planes[-1:])[0]
+    gauss = float(np.interp(fwhm, AS_MOFFAT, AS_GAUSSIAN))  # the width used from here on
     burnt = f"from {saturations[-1]:.4g} on" if saturations[-1] < math.inf else "nowhere"
     log.info("%.2f arcseconds per px, stars %.2f px wide, burnt out %s", scale, fwhm, burnt)
     if not (SCALES[0] <= scale <= SCALES[1] and WIDTHS[0] <= fwhm <= WIDTHS[1]):

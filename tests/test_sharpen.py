@@ -104,6 +104,18 @@ def test_star_width_beside_a_galaxy_that_fills_the_image():
     assert moffat_fwhm(image) == pytest.approx(3.1, abs=0.15)
 
 
+def test_star_width_in_a_small_crop_of_a_galaxy():
+    at = lattice(np.arange(24, 250, 42))
+    stars = paint(at, 10 * np.geomspace(40, 250, len(at)), 3.0, size=256)
+    galaxy = 3000 * np.exp(-np.hypot(*np.mgrid[-128:128, -128:128]) / 40)
+    assert moffat_fwhm(stars + galaxy + white(256, 256)) == pytest.approx(3.1, abs=0.15)
+
+
+def test_blobs_of_a_nebula_are_no_stars():
+    blobs = ndimage.gaussian_filter(white(600, 600), 16)
+    assert math.isnan(moffat_fwhm(300 * blobs / blobs.std() + white(600, 600, seed=1)))
+
+
 def test_a_colour_without_clear_stars_is_as_sharp_as_the_others(caplog):
     y = np.stack([star_field(fwhm=3.0), star_field(fwhm=4.0), 200 + white(384, 384)])
     assert star_widths(y) == pytest.approx([3.1, 4.1, 3.6], abs=0.15) and "as sharp as the others" in caplog.text
@@ -327,16 +339,26 @@ def test_no_direction_is_preferred():
     assert np.array_equal(added, np.rot90(added))
 
 
-def test_quick_asks_the_net_once_and_not_four_times(caplog):
+@pytest.mark.parametrize("colours", [1, 3])
+def test_quick_asks_the_net_once_and_not_four_times(caplog, colours):
     caplog.set_level("INFO", "aletheia")
-    asked, net, y = [], Same(1, 1), star_field()
+    asked, net, y = [], Same(1, 1), np.stack([star_field(seed=k) for k in range(colours)])
     net.forward = lambda u, *_: asked.append(len(u)) or compress(u)
     for quick in (False, True):
         sharpen_image(y, fwhm=3.0, net=net, quick=quick)
         asked.append(0)
     slow = asked.index(0)
     assert sum(asked[:slow]) == 4 * sum(asked[slow:]) > 0
-    assert [m[:6] for m in caplog.messages if "looks" in m] == ["1 of 4", "2 of 4", "3 of 4"]
+    assert [m[:6] for m in caplog.messages if "looks" in m] == ["1 of 4", "2 of 4", "3 of 4"] * (
+        1 if colours == 1 else 4
+    )
+
+
+def test_windows_blend_without_a_seam():
+    """A net that answers 0 leaves each window at its own sky, here 96 apart."""
+    y = torch.arange(700.0).expand(300, 700) + torch.randn(300, 700, generator=torch.manual_seed(0))
+    out = on_image(lambda u, *_: 0 * u, y, 1.0, math.inf, 3.0)
+    assert out.diff(dim=1).abs().max() < 3
 
 
 def test_the_rim_of_a_window_is_used_only_at_the_images_own():
@@ -373,6 +395,13 @@ def test_noise_and_places_of_stars_are_measured():
         assert np.abs((core.sum(along) * v).sum(1) / core.sum((1, 2))).max() < 0.1
 
 
+def test_the_glow_of_a_narrow_burnt_out_star_keeps_its_colour_near_the_core():
+    r = np.hypot(*np.mgrid[-60:61, -60:61])
+    seen = lambda *colour: np.stack([np.where(r < 2, 3e5, 100 + 1000 * k * np.exp(-r / 5)) for k in colour])
+    red, green, _ = colour.keep_glow_colour(seen(1, 1, 1), seen(0.6, 1, 1), 1.6)[:, (r > 6) & (r < 9)] - 100
+    assert red.sum() / green.sum() > 0.85  # .6 after the net
+
+
 def test_the_glow_of_a_star_that_fills_the_image_stays():
     star = paint(np.array([[128, 128]]), 1.5e7, 8.0, size=256)
     image = np.stack([np.minimum(k * star + 200, 20_000) for k in (1, 0.8, 0.6)])
@@ -395,7 +424,7 @@ def test_a_narrow_burnt_out_star_gets_no_dark_ring():
     before, after = (
         np.stack([100 + white(121, 121) + k * core for k in tops]) for tops in ([2e5] * 3, (6e5, 2e5, 1e5))
     )
-    assert colour.keep_glow_colour(before, after, 1.35).min() > 90
+    assert colour.keep_glow_colour(before, after, 1.35).min() > 80  # -460 if it began 1.35 px away
 
 
 def test_the_hole_around_a_burnt_out_star_stays_dark():

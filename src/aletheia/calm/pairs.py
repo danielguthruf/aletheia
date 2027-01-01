@@ -60,7 +60,7 @@ def finer(w: torch.Tensor, zoom: float, fill: bool, rng: np.random.Generator) ->
     band = F.pad(band * band[:, None], (rim,) * 4)
     spectra = lambda a: torch.fft.fftshift(torch.fft.fft2(a), (-2, -1))
     image = lambda s: torch.fft.ifft2(torch.fft.ifftshift(s, (-2, -1))).real
-    up = lambda a: F.interpolate(a[None], size=(new, new), mode="bilinear", align_corners=False)[0]
+    up = lambda a: F.interpolate(a[None], size=(new, new), mode="bilinear")[0]
     middle = w[:2].median()
     both = image(F.pad(spectra((w[:2] - middle) * taper * taper[:, None]) * grow**2, (rim,) * 4) * band) + middle
     if fill:

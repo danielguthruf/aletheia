@@ -22,7 +22,7 @@ def fetch(name: str, sha256: str) -> Path:
     if not path.exists():
         url = f"{SOURCE}/{name}"
         path.parent.mkdir(parents=True, exist_ok=True)
-        log.info("fetching %s, once, to %s (CC BY-NC 4.0: not for commercial use)", name, path.parent)
+        log.info("fetching %s, once, to %s (licence: see README.md)", name, path.parent)
         try:
             torch.hub.download_url_to_file(url, str(path), hash_prefix=sha256)
         except (OSError, RuntimeError) as e:

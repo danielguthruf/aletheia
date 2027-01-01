@@ -6,14 +6,12 @@ import torch
 import torch.nn.functional as F
 from astropy.io import fits
 from scipy import ndimage
-from skies import paint
 
 from aletheia import calm
 from aletheia.calm import finish, measure, passes
 from aletheia.calm.finish import add_others, drop_doubtful, give_back, share_colour, share_stars
 from aletheia.calm.net import BOX, Net, background
 from aletheia.filters import binned, mad
-from aletheia.sharpen.measure import moffat_fwhm
 
 torch.set_num_threads(4)  # more are slower on images this small
 
@@ -74,24 +72,6 @@ def test_noise_goes_and_light_stays(shape, colours):
     for i, c in enumerate(colours):
         assert out[i][sky].std() < 0.35 * 10 and abs(out[i][sky].mean() - 1000 * c) < 1
         assert light_at(out[i] - c * truth, at)[whole] == pytest.approx(0, abs=4 * 10 * 11)
-
-
-def test_star_width_among_brighter_knots_of_a_nebula():
-    knots = stars((560, 600), GRID[::2] + 30, 1e5, 9)
-    sky = 1000 + stars(knots.shape, GRID, 5e3) + 10 * noise(*knots.shape)
-    for image in (sky, sky + knots):
-        assert measure.gaussian_fwhm(image, 10) == pytest.approx(FWHM, rel=0.04)
-    light = np.where(np.arange(len(GRID)) % 3, 4e4, 2e3)  # two of three stars are saturated, and so wider
-    burnt = np.minimum(1000 + stars(knots.shape, GRID, light) + 10 * noise(*knots.shape), 1800)
-    assert measure.gaussian_fwhm(burnt, 10, 1800) == pytest.approx(FWHM, rel=0.04)
-
-
-@pytest.mark.parametrize("wide", [0.9, 1.6, 3.0, 6.0])
-def test_both_tools_find_the_same_star_width(wide):
-    at, light = GRID + np.random.default_rng(0).uniform(-0.5, 0.5, GRID.shape), np.geomspace(1e3, 1e4, len(GRID))
-    image = np.float32(100 + paint(at, light, wide, size=560) + noise(560, 560))
-    ours = np.interp(measure.gaussian_fwhm(image, 1), measure.AS_GAUSSIAN, measure.AS_MOFFAT)
-    assert ours == pytest.approx(moffat_fwhm(image), rel=0.03)
 
 
 def test_the_sky_is_what_lies_beside_the_nebula():
@@ -235,6 +215,13 @@ def test_small_dots_are_doubted_more_than_wide_ones():
         out = finish.finished(Crude(), raw[None], net[None], raw, net, EVEN[:1], fwhm, None)[0]
         kept.append(light_at(out - 50, GRID).mean() / light_at(net - 50, GRID).mean())
     assert kept[0] < 0.7 and kept[1] > 0.8
+
+
+def test_a_clear_star_that_the_net_dims_gets_its_light_back():
+    sky = stars((531, 607), GRID, 900)
+    raw, net = 50 + sky + noise(*sky.shape), 50 + 0.5 * sky
+    out = finish.finished(Crude(), raw[None], net[None], raw, net, EVEN[:1], FWHM, None)[0]
+    assert light_at(out - 50, GRID).mean() > 0.75 * 900
 
 
 def test_a_red_star_beside_a_blue_one_keeps_its_colour():
@@ -384,7 +371,7 @@ def test_the_unit_of_the_image_does_not_matter():
 def test_tiles_leave_no_seam(monkeypatch):
     image = 100 + noise(700, 700)
     tiled = passes.one_pass(Crude(), image, 1, 100, 1, 3)
-    monkeypatch.setattr(passes, "TILE", 1024)
+    monkeypatch.setattr(passes, "TILE", 512)
     assert np.abs(tiled - passes.one_pass(Crude(), image, 1, 100, 1, 3)).max() < 1e-3
 
 

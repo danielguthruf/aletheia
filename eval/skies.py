@@ -18,7 +18,7 @@ PX = [np.polynomial.legendre.leggauss(n) for n in (4, 2)]  # sample points in a 
 @dataclass
 class Sky:
     y: np.ndarray  # what the tool gets
-    perfect: np.ndarray  # the best answer: the sky at better seeing, with its noise
+    perfect: np.ndarray  # the best answer: for Sharpen the sky at better seeing with its noise, for Calm without noise
     truth: np.ndarray  # that without noise and sky
     noise: np.ndarray  # standard deviation in y
     at: np.ndarray  # (n, 2) y, x of the stars

@@ -2,7 +2,6 @@
 
 import gzip
 import io
-from dataclasses import replace
 from itertools import islice
 
 import calm_tiles
@@ -17,6 +16,7 @@ from astropy.io import fits
 from astropy.table import Table
 from products import Tile
 
+from aletheia.calm.measure import AS_GAUSSIAN, AS_MOFFAT
 from aletheia.calm.pairs import batch, half_stacks, noisier
 from aletheia.filters import mad
 
@@ -39,16 +39,17 @@ def test_an_interrupted_download_goes_on(tmp_path, monkeypatch):
     def urlopen(request, timeout):
         a, b = map(int, request.headers["Range"].removeprefix("bytes=").split("-"))
         asked.append((a, b))
-        answer = io.BytesIO(whole[a : a + 20 if len(asked) == 1 else b + 1])  # the first time only a part of it arrives
+        # the first answer is cut off, the second is empty
+        answer = io.BytesIO(whole[a : (a + 20, a, b + 1)[min(len(asked), 3) - 1]])
         answer.status = 206
         return answer
 
     monkeypatch.setattr(products.urllib.request, "urlopen", urlopen)
     file = "https://archive/x.fits#bytes=0-49,100-149", 100, "", tmp_path / "x.fits"
-    with pytest.raises(OSError, match="ended early"):
+    with pytest.raises(OSError, match="sends nothing more"):
         products.download(*file)
     assert products.download(*file).read_bytes() == whole[:50] + whole[100:150]
-    assert asked == [(0, 49), (20, 49), (100, 149)]
+    assert asked == [(0, 49), (20, 49), (20, 49), (100, 149)]
     with pytest.raises(OSError, match="not the file that the table names"):
         products.download(file[0], 100, "0" * 64, tmp_path / "y.fits")
 
@@ -111,7 +112,7 @@ def test_without_air_a_star_is_as_wide_as_the_aperture_makes_it_and_vanes_take_l
     t = next(t for t in TELESCOPES if t.colour == "G")
     none = dict.fromkeys(("hole", "blades", "cable", "seeing", "scatter", "defocus"), 0)
     none |= {f"{error}_{axis}": 0 for error in ("astig", "coma", "trefoil") for axis in "yx"}
-    t = replace(t, net="sharpen", scale=0.1, aperture=100, vanes="", **none)
+    t = t._replace(net="sharpen", scale=0.1, aperture=100, vanes="", **none)
     airy = 1.03 * 530e-9 / 0.1 * 206265 / 0.1  # wavelength over aperture
     assert width(shapes.shape(t)) == pytest.approx(airy, rel=0.05)
 
@@ -143,7 +144,7 @@ def test_a_cut_adds_up_px_and_knows_gaps_and_burnt_out_stars():
     image = np.ones((400, 400), np.float32)
     image[100:110, 200:210], image[300, 300] = 5000, np.nan
     p = products.rows(products.HERE / "products.csv", products.Product)[0]
-    p = replace(p, bin=2, to_ujy=3, rim=0, floor=0, limit=np.inf, rays=0)
+    p = p._replace(bin=2, to_ujy=3, rim=0, floor=0, limit=np.inf, rays=0)
     raw = products.Raw(image, None, products.reach(image, 1000), 1)
     seen = products.cut(raw, p, 20, 60, 160)
     assert seen.light[0, 0] == 4 * 3 and seen.good[0, 0]
@@ -156,7 +157,7 @@ def test_a_cut_adds_up_px_and_knows_gaps_and_burnt_out_stars():
     flags[50:52, 140:142], flags[50:52, 180:182], exposure[50:52, 140:142] = 1, 1 << 4, 0.5  # broken, sound, short
     seen = products.cut(raw._replace(second=flags), p, 20, 60, 160)
     assert not seen.good[5, 10] and seen.good[5, 30] and seen.good[5, 20]
-    seen = products.cut(raw._replace(second=exposure), replace(p, floor=1), 20, 60, 160)
+    seen = products.cut(raw._replace(second=exposure), p._replace(floor=1), 20, 60, 160)
     assert not seen.good[5, 10] and seen.good[5, 30]
 
 
@@ -218,7 +219,7 @@ def test_noise_and_pairs_of_two_halves(level, tmp_path, monkeypatch):
 
     calm = tmp_path / "calm"
     (night,), (both,) = (Table.read(calm / name) for name in ("pairs.csv", "r2r.csv"))
-    assert night["fwhm"] == pytest.approx(3, rel=0.05)
+    assert np.interp(night["fwhm"], AS_GAUSSIAN, AS_MOFFAT) == pytest.approx(3, rel=0.05)
     assert night["q"] == pytest.approx(level, abs=3)
     z = np.load(tmp_path / "sharpen/noise/33.npy").astype(np.float32)
     assert z.std() == pytest.approx(1, abs=0.01)
